@@ -147,87 +147,79 @@ object CurriculumN3Data {
             contents = listOf()
         ),
         TopicSeed(
-            topicId = 237, themeId = 4, levId = 3, title = "Action Stages & Timing", orderIndex = 37, hasDailyWords = true,
+            topicId = 237, themeId = 4, levId = 3, title = "Incomplete Actions & Near Completion", orderIndex = 37, hasDailyWords = true,
             contents = listOf()
         ),
         TopicSeed(
-            topicId = 238, themeId = 4, levId = 3, title = "Completion & Discovery", orderIndex = 38, hasDailyWords = true,
+            topicId = 238, themeId = 4, levId = 3, title = "Immediate & Sudden Occurrences", orderIndex = 38, hasDailyWords = true,
             contents = listOf()
         ),
         TopicSeed(
-            topicId = 239, themeId = 4, levId = 3, title = "Incomplete Actions & Near Completion", orderIndex = 39, hasDailyWords = true,
+            topicId = 239, themeId = 4, levId = 3, title = "Temporal Windows & Time Limits", orderIndex = 39, hasDailyWords = true,
             contents = listOf()
         ),
         TopicSeed(
-            topicId = 240, themeId = 4, levId = 3, title = "Immediate & Sudden Occurrences", orderIndex = 40, hasDailyWords = true,
+            topicId = 240, themeId = 4, levId = 3, title = "Recurring Events & Repetition", orderIndex = 40, hasDailyWords = true,
             contents = listOf()
         ),
         TopicSeed(
-            topicId = 241, themeId = 4, levId = 3, title = "Temporal Windows & Time Limits", orderIndex = 41, hasDailyWords = true,
+            topicId = 241, themeId = 4, levId = 3, title = "Mid-Action Disruptions", orderIndex = 41, hasDailyWords = true,
             contents = listOf()
         ),
         TopicSeed(
-            topicId = 242, themeId = 4, levId = 3, title = "Recurring Events & Repetition", orderIndex = 42, hasDailyWords = true,
+            topicId = 242, themeId = 4, levId = 3, title = "Certainties & State Changes", orderIndex = 42, hasDailyWords = true,
             contents = listOf()
         ),
         TopicSeed(
-            topicId = 243, themeId = 4, levId = 3, title = "Mid-Action Disruptions", orderIndex = 43, hasDailyWords = true,
+            topicId = 243, themeId = 4, levId = 3, title = "Tendencies & States", orderIndex = 43, hasDailyWords = true,
             contents = listOf()
         ),
         TopicSeed(
-            topicId = 244, themeId = 4, levId = 3, title = "Certainties & State Changes", orderIndex = 44, hasDailyWords = true,
+            topicId = 244, themeId = 4, levId = 3, title = "Completion & Exhaustion", orderIndex = 44, hasDailyWords = true,
             contents = listOf()
         ),
         TopicSeed(
-            topicId = 245, themeId = 4, levId = 3, title = "Tendencies & States", orderIndex = 45, hasDailyWords = true,
+            topicId = 245, themeId = 4, levId = 3, title = "Causative-Passive", orderIndex = 45, hasDailyWords = true,
             contents = listOf()
         ),
         TopicSeed(
-            topicId = 246, themeId = 4, levId = 3, title = "Completion & Exhaustion", orderIndex = 46, hasDailyWords = true,
+            topicId = 246, themeId = 4, levId = 3, title = "Decisions & Arrangements", orderIndex = 46, hasDailyWords = true,
             contents = listOf()
         ),
         TopicSeed(
-            topicId = 247, themeId = 4, levId = 3, title = "Causative-Passive", orderIndex = 47, hasDailyWords = true,
+            topicId = 247, themeId = 4, levId = 3, title = "Established Rules & Customs", orderIndex = 47, hasDailyWords = true,
             contents = listOf()
         ),
         TopicSeed(
-            topicId = 248, themeId = 4, levId = 3, title = "Decisions & Arrangements", orderIndex = 48, hasDailyWords = true,
+            topicId = 248, themeId = 4, levId = 3, title = "Personal Habits & Commitments", orderIndex = 48, hasDailyWords = true,
             contents = listOf()
         ),
         TopicSeed(
-            topicId = 249, themeId = 4, levId = 3, title = "Established Rules & Customs", orderIndex = 49, hasDailyWords = true,
+            topicId = 249, themeId = 4, levId = 3, title = "Social Duties & Moral Obligations", orderIndex = 49, hasDailyWords = true,
             contents = listOf()
         ),
         TopicSeed(
-            topicId = 250, themeId = 4, levId = 3, title = "Personal Habits & Commitments", orderIndex = 50, hasDailyWords = true,
+            topicId = 250, themeId = 4, levId = 3, title = "Social & Psychological Inability", orderIndex = 50, hasDailyWords = true,
             contents = listOf()
         ),
         TopicSeed(
-            topicId = 251, themeId = 4, levId = 3, title = "Social Duties & Moral Obligations", orderIndex = 51, hasDailyWords = true,
+            topicId = 251, themeId = 4, levId = 3, title = "General Truths & Proper Behaviour", orderIndex = 51, hasDailyWords = true,
             contents = listOf()
         ),
         TopicSeed(
-            topicId = 252, themeId = 4, levId = 3, title = "Social & Psychological Inability", orderIndex = 52, hasDailyWords = true,
+            topicId = 252, themeId = 4, levId = 3, title = "Purpose & Intended Results", orderIndex = 52, hasDailyWords = true,
             contents = listOf()
         ),
         TopicSeed(
-            topicId = 253, themeId = 4, levId = 3, title = "General Truths & Proper Behaviour", orderIndex = 53, hasDailyWords = true,
+            topicId = 253, themeId = 4, levId = 3, title = "Conversational Contractions", orderIndex = 53, hasDailyWords = true,
             contents = listOf()
         ),
         TopicSeed(
-            topicId = 254, themeId = 4, levId = 3, title = "Purpose & Intended Results", orderIndex = 54, hasDailyWords = true,
+            topicId = 254, themeId = 4, levId = 3, title = "Tone Expression III", orderIndex = 54, hasDailyWords = true,
             contents = listOf()
         ),
         TopicSeed(
-            topicId = 255, themeId = 4, levId = 3, title = "Conversational Contractions", orderIndex = 55, hasDailyWords = true,
-            contents = listOf()
-        ),
-        TopicSeed(
-            topicId = 256, themeId = 4, levId = 3, title = "Tone Expression III", orderIndex = 56, hasDailyWords = true,
-            contents = listOf()
-        ),
-        TopicSeed(
-            topicId = 257, themeId = 4, levId = 3, title = "Final Examination", orderIndex = 57, hasDailyWords = false,
+            topicId = 255, themeId = 4, levId = 3, title = "Final Examination", orderIndex = 55, hasDailyWords = false,
             contents = listOf()
         )
     )

@@ -137,7 +137,7 @@ class ExampleRobolectricTest {
 
         assertEquals(46, n5Topics.size)
         assertEquals(46, n4Topics.size)
-        assertEquals(57, n3Topics.size)
+        assertEquals(55, n3Topics.size)
         assertTrue(n5Topics[0].isUnlocked)
         assertFalse(n5Topics[1].isUnlocked)
 
