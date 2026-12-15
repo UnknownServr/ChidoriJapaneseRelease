@@ -135,8 +135,8 @@ class ExampleRobolectricTest {
         val n4Topics = db.topicDao().getTopicsByLevel(2)
         val n3Topics = db.topicDao().getTopicsByLevel(3)
 
-        assertEquals(32, n5Topics.size)
-        assertEquals(34, n4Topics.size)
+        assertEquals(46, n5Topics.size)
+        assertEquals(46, n4Topics.size)
         assertEquals(30, n3Topics.size)
         assertTrue(n5Topics[0].isUnlocked)
         assertFalse(n5Topics[1].isUnlocked)

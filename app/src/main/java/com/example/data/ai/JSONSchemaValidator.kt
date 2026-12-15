@@ -60,15 +60,10 @@ object JSONSchemaValidator {
                     else -> qTypeRaw.ifEmpty { "Multiple Choices" }
                 }
 
-                val optionsRaw = obj["options"] as? List<*> ?: listOf("Option A", "Option B", "Option C", "Option D")
-                val options = optionsRaw.map { (it as? String)?.trim().orEmpty() }.filter { it.isNotEmpty() }.let { opts ->
-                    when {
-                        opts.size >= 4 -> opts.take(4)
-                        opts.size == 3 -> opts + listOf("Option D")
-                        opts.size == 2 -> opts + listOf("Option C", "Option D")
-                        else -> listOf("Option A", "Option B", "Option C", "Option D")
-                    }
-                }
+                val optionsRaw = obj["options"] as? List<*> ?: return@forEachIndexed
+                val opts = optionsRaw.map { (it as? String)?.trim().orEmpty() }.filter { it.isNotEmpty() }
+                if (opts.size < 4) return@forEachIndexed
+                val options = opts.take(4)
 
                 val correctIndex = ((obj["correct_option_index"] as? Number) ?: (obj["correctIndex"] as? Number))?.toInt()?.coerceIn(0, 3) ?: 0
                 val explanation = (obj["explanation"] as? String)?.trim().orEmpty().ifEmpty { "Refer to the TRY! Japanese and JLPT curriculum." }
