@@ -464,23 +464,11 @@ fun ProfileScreen(
                 modifier = Modifier.fillMaxWidth(),
                 horizontalArrangement = Arrangement.SpaceEvenly
             ) {
+                val uriHandler = androidx.compose.ui.platform.LocalUriHandler.current
                 TextButton(onClick = {
-                    infoDialogTitle = "Terms & Condition"
-                    infoDialogBody = "Chidori Japanese provides JLPT N5-N3 self-study lessons, quizzes, and Gemini AI explanations for educational purposes."
+                    uriHandler.openUri("https://chidorijapaneseofficial.infinityfreeapp.com/index.php")
                 }) {
-                    Text("Terms & Condition", color = colors.mutedText, fontSize = 12.sp)
-                }
-                TextButton(onClick = {
-                    infoDialogTitle = "Privacy & Safety"
-                    infoDialogBody = "Your personal details (username, birthday, education level) and learning history remain strictly on your device in local Room storage. Only anonymized topic context is sent to Gemini AI (PDPA Act 709 compliant)."
-                }) {
-                    Text("Privacy & Safety", color = colors.mutedText, fontSize = 12.sp)
-                }
-                TextButton(onClick = {
-                    infoDialogTitle = "About Us"
-                    infoDialogBody = "Chidori Japanese (千鳥) is an adaptive JLPT N5-N3 learning analytics platform powered by Gemini AI and structured 80% mastery gates."
-                }) {
-                    Text("About Us", color = colors.mutedText, fontSize = 12.sp)
+                    Text("More about us...", color = colors.mutedText, fontSize = 12.sp)
                 }
             }
 
