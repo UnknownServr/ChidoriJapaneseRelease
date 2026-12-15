@@ -1,0 +1,6 @@
+{
+  "name": "Chidori Japanese",
+  "description": "Personalized JLPT N5-N3 Japanese learning analytics app with adaptive placement, 80% mastery gate, local database, and Gemini AI remediation.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
