@@ -154,4 +154,20 @@ object JSONSchemaValidator {
             null
         }
     }
+
+    fun validateAndParseReadingQuiz(rawJson: String): ReadingPassageQuiz? {
+        return try {
+            val cleaned = stripMarkdownFences(rawJson)
+            val root = mapAdapter.fromJson(cleaned) ?: return null
+            val title = (root["title"] as? String)?.trim().orEmpty().ifEmpty { "私の一日" }
+            val passage = (root["passage"] as? String)?.trim().orEmpty()
+            if (passage.isEmpty()) return null
+
+            val questions = validateAndParseQuiz(rawJson) ?: return null
+            if (questions.isEmpty()) return null
+            ReadingPassageQuiz(title = title, passage = passage, questions = questions.take(8))
+        } catch (_: Exception) {
+            null
+        }
+    }
 }

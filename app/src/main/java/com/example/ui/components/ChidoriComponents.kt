@@ -28,6 +28,7 @@ import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.automirrored.filled.ArrowBack
 import androidx.compose.material.icons.filled.ArrowUpward
 import androidx.compose.material.icons.filled.AutoStories
+import androidx.compose.material.icons.filled.Book
 import androidx.compose.material.icons.filled.Close
 import androidx.compose.material.icons.filled.Delete
 import androidx.compose.material.icons.filled.Menu
@@ -772,6 +773,26 @@ fun ChidoriDrawerContent(
                     onNavigate("writing")
                 },
                 testTag = "drawer_writing"
+            )
+
+            Spacer(modifier = Modifier.height(14.dp))
+
+            DrawerNavRow(
+                title = "Reading",
+                isSelected = currentRoute == "reading",
+                icon = {
+                    Icon(
+                        imageVector = Icons.Default.Book,
+                        contentDescription = null,
+                        tint = ChidoriCrimson,
+                        modifier = Modifier.size(30.dp)
+                    )
+                },
+                onClick = {
+                    onClose()
+                    onNavigate("reading")
+                },
+                testTag = "drawer_reading"
             )
 
             Spacer(modifier = Modifier.weight(1f))

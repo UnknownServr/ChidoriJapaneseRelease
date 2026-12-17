@@ -102,6 +102,31 @@ class GeminiAPIService {
         )
     }
 
+    val readingQuizSchema: Schema<*> by lazy {
+        Schema.obj(
+            "reading_quiz",
+            "Reading quiz response schema",
+            Schema.str("title", "Passage title in Japanese"),
+            Schema.str("passage", "Reading paragraph passage in Japanese"),
+            Schema.arr(
+                "questions",
+                "List of 8 reading comprehension questions",
+                Schema.obj(
+                    "question_item",
+                    "A reading question item",
+                    Schema.int("question_number", "Question number"),
+                    Schema.str("question_type", "Question type"),
+                    Schema.str("skill_tag", "Skill tag"),
+                    Schema.str("question_instruction", "Question instruction"),
+                    Schema.str("question_stem", "Question stem"),
+                    Schema.arr("options", "Options", Schema.str("option", "Option choice")),
+                    Schema.int("correct_option_index", "Correct option index"),
+                    Schema.str("explanation", "Explanation")
+                )
+            )
+        )
+    }
+
     val dailyWordsSchema: Schema<*> by lazy {
         Schema.obj(
             "daily_words",

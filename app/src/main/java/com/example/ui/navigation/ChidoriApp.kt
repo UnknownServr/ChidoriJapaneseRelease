@@ -31,6 +31,7 @@ import com.example.ui.screens.PlacementIntroScreen
 import com.example.ui.screens.ProfileScreen
 import com.example.ui.screens.QuizQuestionScreen
 import com.example.ui.screens.QuizResultScreen
+import com.example.ui.screens.ReadingScreen
 import com.example.ui.screens.SignupBirthdayScreen
 import com.example.ui.screens.SignupEducationScreen
 import com.example.ui.screens.SignupUsernameScreen
@@ -60,12 +61,14 @@ fun ChidoriApp(viewModel: ChidoriViewModel) {
     val onboarding by viewModel.onboarding.collectAsStateWithLifecycle()
     val quizState by viewModel.quizState.collectAsStateWithLifecycle()
     val lessonState by viewModel.lessonState.collectAsStateWithLifecycle()
+    val writingState by viewModel.writingState.collectAsStateWithLifecycle()
+    val readingState by viewModel.readingState.collectAsStateWithLifecycle()
     val selectedWord by viewModel.selectedWord.collectAsStateWithLifecycle()
     val analytics by viewModel.analytics.collectAsStateWithLifecycle()
 
     val navBackStackEntry by navController.currentBackStackEntryAsState()
     val currentRoute = navBackStackEntry?.destination?.route.orEmpty()
-    val drawerRoutes = setOf("home", "word_bank", "ai_chat", "writing", "profile")
+    val drawerRoutes = setOf("home", "word_bank", "ai_chat", "writing", "reading", "profile")
 
     LaunchedEffect(quizState.result) {
         if (quizState.result != null && currentRoute == "quiz") {
@@ -321,6 +324,19 @@ fun ChidoriApp(viewModel: ChidoriViewModel) {
                             onTextChange = viewModel::updateWritingText,
                             onSubmit = viewModel::submitWriting,
                             onRefreshTopic = viewModel::refreshWritingTopic
+                        )
+                    }
+
+                    composable("reading") {
+                        ReadingScreen(
+                            state = readingState,
+                            onMenuClick = { scope.launch { drawerState.open() } },
+                            onStartQuiz = viewModel::startReadingQuiz,
+                            onSelectOption = viewModel::selectReadingOption,
+                            onNextQuestion = viewModel::nextReadingQuestion,
+                            onPreviousQuestion = viewModel::previousReadingQuestion,
+                            onSubmitQuiz = viewModel::submitReadingQuiz,
+                            onResetQuiz = viewModel::resetReadingQuiz
                         )
                     }
 

@@ -44,6 +44,10 @@ interface AiRepository {
     suspend fun generateWritingTopic(
         userLevelName: String
     ): String
+
+    suspend fun generateReadingPassageQuiz(
+        userLevelName: String
+    ): ReadingPassageQuiz
 }
 
 class GeminiRepository(
@@ -136,48 +140,97 @@ class GeminiRepository(
         activeWeaknessTags: List<String>,
         dailyVocabulary: List<String>
     ): List<QuizQuestion> {
-        val systemPrompt = """
-            You are an expert JLPT (N5–N3) Examination Item Writer. By referring to TRY! Japanese and JLPT 500 Questions, generate an 8-question mastery quiz tailored to the learner's current curriculum topic "$topicTitle" in JLPT level "$levelName", and identified weaknesses [${activeWeaknessTags.joinToString(", ")}], while naturally incorporating vocabulary/kanji from [${dailyVocabulary.joinToString(", ")}].
+        val isFinalExam = topicTitle.contains("Final Examination", ignoreCase = true)
+        val targetQuestionCount = if (isFinalExam) 10 else 8
 
-            Question Distribution & Format Rules:
-            1. Questions 1–4 (Fill in the Blanks): Test particle usage, verb conjugation, or grammar patterns targeting [${activeWeaknessTags.joinToString(", ")}] using a `(   )` blank slot inside `question_stem`.
-            2. Questions 5–7 (Grammar Checking): Present 4 complete Japanese sentences in `options` testing the grammar of "$topicTitle", asking the learner to identify the single grammatically correct sentence (leave `question_stem` as an empty string `""`).
-            3. Question 8 (Reading Comprehension): Include a short, level-appropriate Japanese passage (2–4 sentences) related to "$topicTitle" inside `question_stem`, followed by the comprehension question, and place the English task instruction inside `question_instruction`.
+        val systemPrompt = if (isFinalExam) {
+            """
+                You are an expert JLPT ($levelName) Examination Item Writer.
+                Generate a 10-question comprehensive, higher-difficulty (harder) final examination multiple-choice quiz (MCQ) testing overall mastery of the entire $levelName curriculum level.
 
-            Strict Constraints:
-            1. Align all vocabulary, kanji, and grammar strictly with "$levelName".
-            2. Every question must have exactly 4 distinct options with only ONE unambiguously correct answer.
-            3. Distractors (incorrect options) must reflect realistic learner error patterns (e.g., incorrect particle usage, euphonic verb conjugation mistakes, or transitive/intransitive confusion).
-            4. Provide a concise, step-by-step pedagogical explanation justifying why the correct answer is right and why each distractor is incorrect.
-            5. Output ONLY raw, valid JSON strictly following the enforced template below. Do not include markdown fences (```json) or conversational text.
+                Strict Constraints:
+                1. Difficulty: Higher difficulty (harder questions testing subtle grammar nuances, particle distinctions, and complex sentence structures).
+                2. Format: Every question must be a 4-option multiple choice question (MCQ) with exactly ONE unambiguously correct answer.
+                3. Scope: Test comprehensive knowledge across the entire $levelName level topics and concepts.
+                4. Explanations: Provide a clear, step-by-step English explanation for why the correct answer is right and why distractors are wrong.
+                5. Output ONLY raw, valid JSON strictly following the enforced template below. Do not include markdown fences (```json) or conversational text.
 
-            Enforced JSON Output Template:
-            {
-              "questions": [
+                Enforced JSON Output Template:
                 {
-                  "question_number": <integer 1 to 8>,
-                  "question_type": "<'FILL_IN_THE_BLANK' | 'GRAMMAR_CHECKING' | 'READING_COMPREHENSION'>",
-                  "skill_tag": "<standardized JLPT skill tag tested by this item>",
-                  "question_instruction": "<English 'Select blank.' correct e.g., fill grammatically in instruction, or sentence.' suitable task the to word>",
-                  "question_stem": "<Japanese '' ( ) Q1–Q4, Q5–Q7, Q8 comprehension empty for or passage question sentence short string target with>",
-                  "options": [
-                    "<option A>",
-                    "<option B>",
-                    "<option C>",
-                    "<option D>"
-                  ],
-                  "correct_option_index": <integer 0 to 3>,
-                  "explanation": "<step-by-step explanation of why the correct answer is right and distractors are wrong>"
+                  "questions": [
+                    {
+                      "question_number": <integer 1 to 10>,
+                      "question_type": "MCQ",
+                      "skill_tag": "<JLPT skill tag tested>",
+                      "question_instruction": "<English task instruction e.g. 'Select the correct option to complete the sentence.'>",
+                      "question_stem": "<Japanese sentence with (   ) blank or target grammar structure>",
+                      "options": [
+                        "<option A>",
+                        "<option B>",
+                        "<option C>",
+                        "<option D>"
+                      ],
+                      "correct_option_index": <integer 0 to 3>,
+                      "explanation": "<step-by-step explanation in English>"
+                    }
+                  ]
                 }
-              ]
-            }
-        """.trimIndent()
+            """.trimIndent()
+        } else {
+            """
+                You are an expert JLPT ($levelName) Examination Item Writer.
+                Generate an 8-question multiple-choice quiz (MCQ) strictly tailored to the provided curriculum topic "$topicTitle" in JLPT level "$levelName".
 
-        val userPrompt = """
-            Topic: "$topicTitle" ($levelName)
-            Curriculum Content Reference:
-            $lessonSummary
-        """.trimIndent()
+                STRICT SCOPE CONSTRAINT:
+                - Read the provided "Curriculum Topic Content / Lesson Text" carefully.
+                - EVERY question MUST be strictly restricted to the concepts, grammar rules, particles, and vocabulary explicitly taught within this topic "$topicTitle".
+                - Do NOT include unrelated topics or questions outside the scope of this lesson text.
+
+                Question & Format Rules:
+                1. Generate exactly 8 multiple-choice questions (MCQ).
+                2. Every question must have exactly 4 distinct options with ONLY ONE unambiguously correct answer.
+                3. Distractors must reflect realistic learner errors (e.g. incorrect particles or conjugation choices within this topic).
+                4. Incorporate learner active weakness tags [${activeWeaknessTags.joinToString(", ")}] and vocabulary [${dailyVocabulary.joinToString(", ")}] where applicable within this topic's scope.
+                5. Provide a concise, step-by-step pedagogical explanation in English for why the correct answer is right and distractors are wrong.
+                6. Output ONLY raw, valid JSON strictly following the enforced template below. Do not include markdown fences (```json) or conversational text.
+
+                Enforced JSON Output Template:
+                {
+                  "questions": [
+                    {
+                      "question_number": <integer 1 to 8>,
+                      "question_type": "MCQ",
+                      "skill_tag": "<standardized JLPT skill tag tested by this item>",
+                      "question_instruction": "<English task instruction e.g. 'Select the correct option to fill in the blank.'>",
+                      "question_stem": "<Japanese sentence with (   ) blank slot>",
+                      "options": [
+                        "<option A>",
+                        "<option B>",
+                        "<option C>",
+                        "<option D>"
+                      ],
+                      "correct_option_index": <integer 0 to 3>,
+                      "explanation": "<step-by-step explanation in English>"
+                    }
+                  ]
+                }
+            """.trimIndent()
+        }
+
+        val userPrompt = if (isFinalExam) {
+            """
+                Level: $levelName
+                Topic: "$topicTitle" (Final Examination)
+                Curriculum Reference & Topics:
+                $lessonSummary
+            """.trimIndent()
+        } else {
+            """
+                Topic Title: "$topicTitle" ($levelName)
+                Curriculum Topic Content / Lesson Text (STRICT SCOPE LIMITATION):
+                $lessonSummary
+            """.trimIndent()
+        }
 
         return retryWithBackoff {
             val result = apiService.generateStructuredJson(
@@ -188,7 +241,7 @@ class GeminiRepository(
 
             val parsed = result.getOrNull()?.let { JSONSchemaValidator.validateAndParseQuiz(it) }
             if (parsed != null && parsed.isNotEmpty()) {
-                parsed.take(8).mapIndexed { idx, q -> q.copy(id = idx + 1) }
+                parsed.take(targetQuestionCount).mapIndexed { idx, q -> q.copy(id = idx + 1) }
             } else {
                 throw IllegalStateException(INTERNET_ERROR_MESSAGE)
             }
@@ -425,6 +478,57 @@ class GeminiRepository(
             return if (raw.endsWith("...")) raw else "$raw..."
         }
         return "Introduce yourself..."
+    }
+
+    override suspend fun generateReadingPassageQuiz(userLevelName: String): ReadingPassageQuiz {
+        val systemPrompt = """
+            You are an expert JLPT ($userLevelName) Reading Comprehension Test Writer.
+            Generate a short, engaging Japanese reading paragraph (3 to 6 sentences) tailored specifically for JLPT $userLevelName level learners.
+            Also generate exactly 8 reading comprehension multiple-choice questions (MCQ) testing understanding of the paragraph.
+
+            Strict Constraints:
+            1. Title & Passage: Provide a short Japanese title in "title" (e.g., "私の一日", "日本の旅行", "週末の計画") and the reading paragraph in "passage".
+            2. Questions: Provide exactly 8 questions in "questions". Each item must contain:
+               - "question_number": integer 1 to 8
+               - "question_type": "READING_COMPREHENSION"
+               - "skill_tag": "READING_COMPREHENSION"
+               - "question_instruction": English task instruction (e.g., "Select the correct answer based on the passage.")
+               - "question_stem": The specific question prompt in English asking about details from the paragraph.
+               - "options": Exactly 4 option choices in English (e.g. "Bread & Egg", "Rice & Fish", "Coffee & Toast", "Apple & Milk").
+               - "correct_option_index": integer 0 to 3
+               - "explanation": Concise English explanation citing the exact sentence from the Japanese passage and translating key terms.
+            3. Output ONLY raw, valid JSON matching the enforced schema template below. Do not include markdown fences (```json) or conversational text.
+
+            Enforced JSON Output Template:
+            {
+              "title": "<Japanese title>",
+              "passage": "<Japanese reading paragraph>",
+              "questions": [
+                {
+                  "question_number": 1,
+                  "question_type": "READING_COMPREHENSION",
+                  "skill_tag": "READING_COMPREHENSION",
+                  "question_instruction": "Select the correct answer based on the passage.",
+                  "question_stem": "What does the speaker have for breakfast?",
+                  "options": ["Bread & Egg", "Rice & Fish", "Coffee & Toast", "Apple & Milk"],
+                  "correct_option_index": 0,
+                  "explanation": "The speaker said 朝ごはんに パンと たまごを 食べます, while パン and たまご is bread and egg."
+                }
+              ]
+            }
+        """.trimIndent()
+
+        val result = apiService.generateStructuredJson(
+            systemPrompt = systemPrompt,
+            userPrompt = "Generate 1 new JLPT $userLevelName reading passage with 8 comprehension questions.",
+            schema = apiService.readingQuizSchema
+        )
+
+        val parsed = result.getOrNull()?.let { JSONSchemaValidator.validateAndParseReadingQuiz(it) }
+        if (parsed != null && parsed.questions.size >= 5) {
+            return parsed
+        }
+        throw IllegalStateException(INTERNET_ERROR_MESSAGE)
     }
 
     private suspend fun <T> retryUntilSuccessWithTimeout(

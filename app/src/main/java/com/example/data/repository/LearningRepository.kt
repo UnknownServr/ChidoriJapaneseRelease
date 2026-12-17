@@ -292,7 +292,16 @@ class LearningRepository(
         val levels = db.levelDao().getAllLevels().associateBy { it.levId }
         val levelName = levels[topic.levId]?.levName ?: "JLPT N5"
         val contents = db.topicContentDao().getContentsForTopic(topicId)
-        val summary = contents.joinToString("\n\n") { "[${it.contentType}] ${it.textContent}" }
+        val isFinalExam = topic.topicTitle.contains("Final Examination", ignoreCase = true)
+        val summary = if (isFinalExam) {
+            val allTopics = db.topicDao().getTopicsByLevel(topic.levId)
+                .filter { !it.topicTitle.contains("Final Examination", ignoreCase = true) }
+                .joinToString(", ") { it.topicTitle }
+            "Comprehensive Level $levelName Topics Coverage: $allTopics"
+        } else {
+            val lessonText = contents.joinToString("\n\n") { "[${it.contentType}] ${it.textContent}" }
+            if (lessonText.isNotBlank()) lessonText else "Topic Title: ${topic.topicTitle}"
+        }
         val activeTags = if (user != null) {
             db.weaknessDao().getWeaknessesWithTag(user.userId)
                 .filter { !it.isMastered }
@@ -319,6 +328,51 @@ class LearningRepository(
             .filter { !it.isMastered }
         val questions = aiRepository.generateRemedialQuiz(levelName, activeWeaknesses)
         return user.levId to questions
+    }
+
+    suspend fun generateReadingPassageQuiz(): com.example.data.ai.ReadingPassageQuiz {
+        val user = db.userDao().getUser()
+        val levels = db.levelDao().getAllLevels().associateBy { it.levId }
+        val levelName = levels[user?.levId ?: 1]?.levName ?: "JLPT N5"
+        return try {
+            aiRepository.generateReadingPassageQuiz(levelName)
+        } catch (_: Exception) {
+            getFallbackReadingQuiz(levelName)
+        }
+    }
+
+    private fun getFallbackReadingQuiz(levelName: String): com.example.data.ai.ReadingPassageQuiz {
+        val fallbacks = listOf(
+            com.example.data.ai.ReadingPassageQuiz(
+                title = "私の一日",
+                passage = "わたしは毎日 七時におきます。朝ごはんに パンとたまごを食べます。それから、コーヒーを飲みます。八時にうちを出て、電車で会社へ行きます。仕事は九時から五時までです。夜はうちで本を読んだり、テレビを見たりします。とても たのしいです。",
+                questions = listOf(
+                    QuizQuestion(1, "Reading", "What time does the speaker wake up every morning?", null, listOf("6:00 AM", "7:00 AM", "8:00 AM", "9:00 AM"), 1, "The text states わたしは毎日 七時におきます (I wake up at 7:00 every morning).", "READING_COMPREHENSION"),
+                    QuizQuestion(2, "Reading", "What does the speaker have for breakfast?", null, listOf("Bread & Egg", "Rice & Fish", "Coffee & Toast", "Apple & Milk"), 0, "The speaker said 朝ごはんに パンと たまごを 食べます, while パン and たまご is bread and egg.", "READING_COMPREHENSION"),
+                    QuizQuestion(3, "Reading", "How does the speaker commute to the office?", null, listOf("On foot", "By bus", "By train", "By bicycle"), 2, "The text mentions 電車で会社へ行きます (I go to the company by train).", "READING_COMPREHENSION"),
+                    QuizQuestion(4, "Reading", "What time does the speaker leave home?", null, listOf("7:00 AM", "8:00 AM", "8:30 AM", "9:00 AM"), 1, "The text says 八時にうちを出て (leaves home at 8:00).", "READING_COMPREHENSION"),
+                    QuizQuestion(5, "Reading", "What are the speaker's work hours?", null, listOf("8:00 to 4:00", "9:00 to 5:00", "9:00 to 6:00", "10:00 to 6:00"), 1, "The passage specifies 仕事は九時から五時までです (Work is from 9:00 to 5:00).", "READING_COMPREHENSION"),
+                    QuizQuestion(6, "Reading", "What does the speaker drink after breakfast?", null, listOf("Green tea", "Milk", "Coffee", "Water"), 2, "The text says コーヒーを飲みます (drinks coffee).", "READING_COMPREHENSION"),
+                    QuizQuestion(7, "Reading", "What does the speaker do at home at night?", null, listOf("Reads books & watches TV", "Studies Japanese & cooks", "Plays games & listens to music", "Sleeps early"), 0, "The text states 本を読んだり、テレビを見たりします (reads books and watches TV).", "READING_COMPREHENSION"),
+                    QuizQuestion(8, "Reading", "How does the speaker feel about their daily life?", null, listOf("Bored", "Tired", "Very fun / enjoyable", "Busy"), 2, "The final sentence says とても たのしいです (It is very fun/enjoyable).", "READING_COMPREHENSION")
+                )
+            ),
+            com.example.data.ai.ReadingPassageQuiz(
+                title = "日本の旅行",
+                passage = "先週、友達と京都へ行きました。新幹線で行きました。京都には古いお寺やきれいな庭がたくさんありました。昼ごはんに美味しい抹茶アイスを食べました。写真をたくさん撮りました。とても素晴らしい旅行でした。",
+                questions = listOf(
+                    QuizQuestion(1, "Reading", "Where did the speaker go last week?", null, listOf("Tokyo", "Kyoto", "Osaka", "Hokkaido"), 1, "The text says 友達と京都へ行きました (went to Kyoto with a friend).", "READING_COMPREHENSION"),
+                    QuizQuestion(2, "Reading", "How did they travel to Kyoto?", null, listOf("By airplane", "By bus", "By Shinkansen (Bullet train)", "By car"), 2, "The text states 新幹線で行きました (went by Shinkansen).", "READING_COMPREHENSION"),
+                    QuizQuestion(3, "Reading", "What did they see in Kyoto?", null, listOf("Skyscrapers & malls", "Old temples & beautiful gardens", "Beaches & mountains", "Amusement parks"), 1, "The text mentions 古いお寺やきれいな庭 (old temples and beautiful gardens).", "READING_COMPREHENSION"),
+                    QuizQuestion(4, "Reading", "What did they eat for lunch?", null, listOf("Ramen", "Matcha ice cream", "Sushi", "Tempura"), 1, "The text states 抹茶アイスを食べました (ate matcha ice cream).", "READING_COMPREHENSION"),
+                    QuizQuestion(5, "Reading", "Who did the speaker go with?", null, listOf("Family", "Teacher", "Friend", "Alone"), 2, "The text says 友達と (with a friend).", "READING_COMPREHENSION"),
+                    QuizQuestion(6, "Reading", "What activity did they do a lot?", null, listOf("Shopped", "Took photos", "Swam", "Rode bicycles"), 1, "The text says 写真をたくさん撮りました (took many photos).", "READING_COMPREHENSION"),
+                    QuizQuestion(7, "Reading", "When did this trip happen?", null, listOf("Yesterday", "Last week", "Last month", "Last year"), 1, "The first word is 先週 (last week).", "READING_COMPREHENSION"),
+                    QuizQuestion(8, "Reading", "What was the overall impression of the trip?", null, listOf("Wonderful", "Exhausting", "Expensive", "Short"), 0, "The sentence ends with とても素晴らしい旅行でした (It was a wonderful trip).", "READING_COMPREHENSION")
+                )
+            )
+        )
+        return fallbacks.random()
     }
 
     suspend fun submitQuizAttempt(

@@ -76,6 +76,27 @@ data class WritingSessionState(
     val isTopicLoading: Boolean = false
 )
 
+enum class ReadingStage {
+    INTRO,
+    QUIZ,
+    RESULT
+}
+
+data class ReadingState(
+    val stage: ReadingStage = ReadingStage.INTRO,
+    val isLoading: Boolean = false,
+    val readingQuiz: com.example.data.ai.ReadingPassageQuiz? = null,
+    val currentIndex: Int = 0,
+    val selectedAnswers: Map<Int, Int> = emptyMap(),
+    val timerSeconds: Int = 90,
+    val isSubmitting: Boolean = false,
+    val resultScorePercent: Int = 0,
+    val resultCorrectCount: Int = 0,
+    val resultTotalCount: Int = 8,
+    val resultProblems: List<String> = emptyList(),
+    val error: String? = null
+)
+
 class ChidoriViewModel(application: Application) : AndroidViewModel(application) {
 
     private val db = AppDatabase.getInstance(application)
@@ -127,6 +148,9 @@ class ChidoriViewModel(application: Application) : AndroidViewModel(application)
 
     private val _writingState = MutableStateFlow(WritingSessionState())
     val writingState: StateFlow<WritingSessionState> = _writingState.asStateFlow()
+
+    private val _readingState = MutableStateFlow(ReadingState())
+    val readingState: StateFlow<ReadingState> = _readingState.asStateFlow()
 
     private val n5Topics = listOf(
         "Introduce yourself...",
@@ -217,6 +241,92 @@ class ChidoriViewModel(application: Application) : AndroidViewModel(application)
                     )
                 }
             }
+        }
+    }
+
+    fun startReadingQuiz() {
+        if (_readingState.value.isLoading) return
+        _readingState.update { it.copy(isLoading = true, error = null) }
+        viewModelScope.launch {
+            try {
+                val quiz = repository.generateReadingPassageQuiz()
+                _readingState.update {
+                    it.copy(
+                        isLoading = false,
+                        readingQuiz = quiz,
+                        currentIndex = 0,
+                        selectedAnswers = emptyMap(),
+                        timerSeconds = 90,
+                        stage = ReadingStage.QUIZ
+                    )
+                }
+            } catch (e: Exception) {
+                _readingState.update {
+                    it.copy(isLoading = false, error = e.localizedMessage ?: "Failed to generate reading quiz")
+                }
+            }
+        }
+    }
+
+    fun selectReadingOption(questionIndex: Int, optionIndex: Int) {
+        _readingState.update {
+            it.copy(selectedAnswers = it.selectedAnswers + (questionIndex to optionIndex))
+        }
+    }
+
+    fun nextReadingQuestion() {
+        val quiz = _readingState.value.readingQuiz ?: return
+        val total = quiz.questions.size
+        _readingState.update {
+            if (it.currentIndex < total - 1) {
+                it.copy(currentIndex = it.currentIndex + 1)
+            } else {
+                it
+            }
+        }
+    }
+
+    fun previousReadingQuestion() {
+        _readingState.update {
+            if (it.currentIndex > 0) {
+                it.copy(currentIndex = it.currentIndex - 1)
+            } else {
+                it
+            }
+        }
+    }
+
+    fun submitReadingQuiz() {
+        val quiz = _readingState.value.readingQuiz ?: return
+        val questions = quiz.questions
+        val selected = _readingState.value.selectedAnswers
+
+        val correctCount = questions.indices.count { idx ->
+            selected[idx] == questions[idx].correctIndex
+        }
+        val total = questions.size
+        val scorePercent = if (total > 0) ((correctCount.toDouble() / total) * 100).toInt() else 0
+
+        val problems = mutableListOf<String>()
+        if (scorePercent < 100) {
+            problems.add("Can't understand certain kanji")
+            problems.add("Grammatically confused")
+        }
+
+        _readingState.update {
+            it.copy(
+                stage = ReadingStage.RESULT,
+                resultScorePercent = scorePercent,
+                resultCorrectCount = correctCount,
+                resultTotalCount = total,
+                resultProblems = problems
+            )
+        }
+    }
+
+    fun resetReadingQuiz() {
+        _readingState.update {
+            ReadingState(stage = ReadingStage.INTRO)
         }
     }
 

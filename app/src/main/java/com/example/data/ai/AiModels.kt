@@ -61,3 +61,9 @@ data class QuizResultSummary(
     val problems: List<String>,
     val wrongReviews: List<QuizWrongReview>
 )
+
+data class ReadingPassageQuiz(
+    val title: String,
+    val passage: String,
+    val questions: List<QuizQuestion>
+)

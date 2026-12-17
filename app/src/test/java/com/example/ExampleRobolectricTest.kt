@@ -104,6 +104,14 @@ class ExampleRobolectricTest {
         override suspend fun generateWritingTopic(
             userLevelName: String
         ): String = "Write about your daily routine."
+
+        override suspend fun generateReadingPassageQuiz(
+            userLevelName: String
+        ): com.example.data.ai.ReadingPassageQuiz = com.example.data.ai.ReadingPassageQuiz(
+            title = "私の一日",
+            passage = "わたしは毎日 七時におきます。朝ごはんに パンとたまごを食べます。それから、コーヒーを飲みます。",
+            questions = sampleQuiz
+        )
     }
 
     @Before
