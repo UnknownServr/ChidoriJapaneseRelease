@@ -93,7 +93,8 @@ class ExampleRobolectricTest {
             prompt: String,
             currentTopicTitle: String?,
             userLevelName: String,
-            activeWeaknesses: List<String>
+            activeWeaknesses: List<String>,
+            chatHistory: List<com.example.data.local.ChatMessageEntity>
         ): String = "Explanation for $prompt"
 
         override suspend fun checkWritingFeedback(
@@ -112,6 +113,11 @@ class ExampleRobolectricTest {
             passage = "わたしは毎日 七時におきます。朝ごはんに パンとたまごを食べます。それから、コーヒーを飲みます。",
             questions = sampleQuiz
         )
+
+        override suspend fun generateWordBankQuiz(
+            wordsSummary: String,
+            userLevelName: String
+        ): List<QuizQuestion> = sampleQuiz
     }
 
     @Before
@@ -145,7 +151,7 @@ class ExampleRobolectricTest {
 
         assertEquals(46, n5Topics.size)
         assertEquals(46, n4Topics.size)
-        assertEquals(55, n3Topics.size)
+        assertEquals(53, n3Topics.size)
         assertTrue(n5Topics[0].isUnlocked)
         assertFalse(n5Topics[1].isUnlocked)
 

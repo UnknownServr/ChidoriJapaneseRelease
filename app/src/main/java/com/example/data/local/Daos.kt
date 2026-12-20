@@ -188,6 +188,9 @@ interface WordBankDao {
     @Query("SELECT * FROM word_bank ORDER BY lev_id ASC, word_id DESC")
     fun observeAllWords(): Flow<List<WordBankEntity>>
 
+    @Query("SELECT * FROM word_bank ORDER BY lev_id ASC, word_id DESC")
+    suspend fun getAllWords(): List<WordBankEntity>
+
     @Query("SELECT * FROM word_bank WHERE lev_id = :levId ORDER BY word_id DESC")
     suspend fun getWordsByLevel(levId: Int): List<WordBankEntity>
 
@@ -220,6 +223,9 @@ interface WordBankDao {
 interface ChatMessageDao {
     @Query("SELECT * FROM chat_message ORDER BY created_at ASC, message_id ASC")
     fun observeAllMessages(): Flow<List<ChatMessageEntity>>
+
+    @Query("SELECT * FROM (SELECT * FROM chat_message ORDER BY created_at DESC, message_id DESC LIMIT 20) ORDER BY created_at ASC, message_id ASC")
+    suspend fun getRecentMessagesAsc(): List<ChatMessageEntity>
 
     @Insert(onConflict = OnConflictStrategy.REPLACE)
     suspend fun insertMessage(message: ChatMessageEntity): Long

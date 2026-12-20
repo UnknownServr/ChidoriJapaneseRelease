@@ -61,6 +61,7 @@ import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.text.TextStyle
 import androidx.compose.ui.text.SpanStyle
 import androidx.compose.ui.text.buildAnnotatedString
+import androidx.compose.ui.text.font.FontStyle
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.input.ImeAction
 import androidx.compose.ui.text.style.TextAlign
@@ -888,7 +889,11 @@ fun FormattedMarkdownText(
     color: Color,
     modifier: Modifier = Modifier
 ) {
-    val lines = text.split("\n")
+    val cleanedText = text
+        .replace(Regex("```[a-zA-Z]*"), "")
+        .replace("```", "")
+
+    val lines = cleanedText.split("\n")
     Column(modifier = modifier, verticalArrangement = Arrangement.spacedBy(6.dp)) {
         for (line in lines) {
             val trimmed = line.trim()
@@ -909,71 +914,114 @@ fun FormattedMarkdownText(
                 continue
             }
 
-            val isH1 = trimmed.startsWith("# ")
-            val isH2 = trimmed.startsWith("## ")
-            val isH3 = trimmed.startsWith("### ")
-            val isBullet = trimmed.startsWith("- ") || trimmed.startsWith("* ") || trimmed.startsWith("• ")
+            val headerLevel = when {
+                trimmed.startsWith("###") -> 3
+                trimmed.startsWith("##") -> 2
+                trimmed.startsWith("#") -> 1
+                else -> 0
+            }
 
-            val rawContent = when {
-                isH1 -> trimmed.removePrefix("# ").trim()
-                isH2 -> trimmed.removePrefix("## ").trim()
-                isH3 -> trimmed.removePrefix("### ").trim()
-                isBullet -> trimmed.removePrefix("- ").removePrefix("* ").removePrefix("• ").trim()
+            val isBullet = trimmed.startsWith("- ") || trimmed.startsWith("* ") || trimmed.startsWith("• ") || trimmed.startsWith("+ ") ||
+                (trimmed.length > 2 && trimmed[0] in listOf('-', '*', '+') && trimmed[1] == ' ')
+
+            val isBlockquote = trimmed.startsWith("> ")
+
+            val contentWithoutPrefix = when {
+                headerLevel > 0 -> trimmed.removePrefix("#".repeat(headerLevel)).trim()
+                isBullet -> {
+                    if (trimmed.startsWith("-") || trimmed.startsWith("*") || trimmed.startsWith("•") || trimmed.startsWith("+")) {
+                        trimmed.substring(1).trim()
+                    } else trimmed
+                }
+                isBlockquote -> trimmed.removePrefix(">").trim()
                 else -> trimmed
             }
 
             val annotatedString = buildAnnotatedString {
-                val normalized = rawContent
+                val normalized = contentWithoutPrefix
                     .replace("<b>", "**")
                     .replace("</b>", "**")
                     .replace("<strong>", "**")
                     .replace("</strong>", "**")
 
-                val boldRegex = "(?:\\*\\*|\\*)([^*]+)(?:\\*\\*|\\*)".toRegex()
+                val regex = "(\\*\\*|\\*)(.*?)\\1".toRegex()
                 var lastIndex = 0
-                val matches = boldRegex.findAll(normalized)
+                val matches = regex.findAll(normalized)
 
                 for (match in matches) {
                     val range = match.range
                     if (range.first > lastIndex) {
                         append(normalized.substring(lastIndex, range.first))
                     }
-                    val boldText = match.groupValues[1]
+                    val boldText = match.groupValues[2]
                     pushStyle(SpanStyle(fontWeight = FontWeight.Bold))
                     append(boldText)
                     pop()
                     lastIndex = range.last + 1
                 }
                 if (lastIndex < normalized.length) {
-                    append(normalized.substring(lastIndex))
+                    val remaining = normalized.substring(lastIndex).replace("**", "").replace("*", "")
+                    append(remaining)
                 }
             }
 
-            val fontSize = when {
-                isH1 -> 18.sp
-                isH2 -> 17.sp
-                isH3 -> 16.sp
+            val fontSize = when (headerLevel) {
+                1 -> 18.sp
+                2 -> 17.sp
+                3 -> 16.sp
                 else -> 15.sp
             }
 
-            val fontWeight = if (isH1 || isH2 || isH3) FontWeight.Bold else FontWeight.Normal
+            val fontWeight = if (headerLevel > 0) FontWeight.Bold else FontWeight.Normal
+            val textAlign = if (headerLevel > 0) TextAlign.Start else TextAlign.Justify
 
-            val textAlign = if (isH1 || isH2 || isH3) TextAlign.Start else TextAlign.Justify
-
-            if (isBullet) {
-                Row(
-                    modifier = Modifier.fillMaxWidth(),
-                    horizontalArrangement = Arrangement.Start,
-                    verticalAlignment = Alignment.Top
-                ) {
-                    Text(
-                        text = "• ",
-                        color = color,
-                        fontFamily = ChidoriRoundedFont,
-                        fontSize = fontSize,
-                        fontWeight = FontWeight.Bold,
-                        lineHeight = 22.sp
-                    )
+            when {
+                isBullet -> {
+                    Row(
+                        modifier = Modifier.fillMaxWidth().padding(start = 4.dp),
+                        horizontalArrangement = Arrangement.Start,
+                        verticalAlignment = Alignment.Top
+                    ) {
+                        Text(
+                            text = "• ",
+                            color = color,
+                            fontFamily = ChidoriRoundedFont,
+                            fontSize = fontSize,
+                            fontWeight = FontWeight.Bold,
+                            lineHeight = 22.sp
+                        )
+                        Text(
+                            text = annotatedString,
+                            color = color,
+                            fontFamily = ChidoriRoundedFont,
+                            fontSize = fontSize,
+                            fontWeight = fontWeight,
+                            lineHeight = 22.sp,
+                            textAlign = TextAlign.Justify,
+                            modifier = Modifier.weight(1f)
+                        )
+                    }
+                }
+                isBlockquote -> {
+                    Row(
+                        modifier = Modifier
+                            .fillMaxWidth()
+                            .border(2.dp, color.copy(alpha = 0.3f), RoundedCornerShape(8.dp))
+                            .padding(8.dp),
+                        verticalAlignment = Alignment.CenterVertically
+                    ) {
+                        Text(
+                            text = annotatedString,
+                            color = color.copy(alpha = 0.9f),
+                            fontFamily = ChidoriRoundedFont,
+                            fontSize = fontSize,
+                            fontStyle = FontStyle.Italic,
+                            lineHeight = 22.sp,
+                            modifier = Modifier.fillMaxWidth()
+                        )
+                    }
+                }
+                else -> {
                     Text(
                         text = annotatedString,
                         color = color,
@@ -981,21 +1029,10 @@ fun FormattedMarkdownText(
                         fontSize = fontSize,
                         fontWeight = fontWeight,
                         lineHeight = 22.sp,
-                        textAlign = TextAlign.Justify,
-                        modifier = Modifier.weight(1f)
+                        textAlign = textAlign,
+                        modifier = Modifier.fillMaxWidth()
                     )
                 }
-            } else {
-                Text(
-                    text = annotatedString,
-                    color = color,
-                    fontFamily = ChidoriRoundedFont,
-                    fontSize = fontSize,
-                    fontWeight = fontWeight,
-                    lineHeight = 22.sp,
-                    textAlign = textAlign,
-                    modifier = Modifier.fillMaxWidth()
-                )
             }
         }
     }

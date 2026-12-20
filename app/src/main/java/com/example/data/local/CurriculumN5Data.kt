@@ -20,7 +20,7 @@ object CurriculumN5Data {
 
                 ContentSeed("HEADER", "Native Japanese Word: "),
                 ContentSeed("TEXT", "Words without kanji or words whose kanji are too advanced for N5"),
-                ContentSeed("EXAMPLE", "いつも (Always)\nとても (Very)\nたくさん (Many)\n"),
+                ContentSeed("EXAMPLE", "いつも (Always)\nとても (Very)\nたくさん (Many)"),
 
                 ContentSeed("HEADER", "Furigana: "),
                 ContentSeed("TEXT", "Small hiragana written above kanji to show pronunciation"),
@@ -45,7 +45,7 @@ object CurriculumN5Data {
 
                 ContentSeed("HEADER", "Core vocabulary stems: "),
                 ContentSeed("TEXT", "Nouns, verb stems, and adjective stems"),
-                ContentSeed("EXAMPLE", "日本 = Japan\n学生 = student\n行きます = to go\n新しい = new\n"),
+                ContentSeed("EXAMPLE", "日本 = Japan\n学生 = student\n行きます = to go\n新しい = new"),
                 ContentSeed("TEXT", "Visual clarity: "),
                 ContentSeed("TEXT", "Japanese does not use spaces between words. Mixing Kanji with Hiragana and Katakana allows readers to instantly spot where one word ends and the next begins."),
                 ContentSeed("EXAMPLE", "学校に行きます。\n(I go to school.)"),
@@ -71,18 +71,18 @@ object CurriculumN5Data {
 
                 ContentSeed("HEADER", "Dakuon (濁音)\n"),
                 ContentSeed("TEXT", "When you add two tiny quotation-like dashes (゛, called tenten) to the top-right corner of four specific consonant rows (K, S, T, H), your vocal cords vibrate and turn crisp, voiceless sounds into deeper, voiced sounds…\n"),
-                ContentSeed("EXAMPLE", "か (ka)  → が (ga)\n"),
+                ContentSeed("EXAMPLE", "か (ka)  → が (ga)"),
 
                 ContentSeed("HEADER", "Handakuon (半濁音) \n"),
                 ContentSeed("TEXT", "When you add a tiny circle (゜, called maru) to the top-right corner—and this ONLY ever goes on the H-row, the airy H sound pops into a crisp P…\n"),
-                ContentSeed("EXAMPLE", "は (ha) → ぱ (pa)\n"),
+                ContentSeed("EXAMPLE", "は (ha) → ぱ (pa)"),
 
                 ContentSeed("HEADER", "Sokuon (促音) \n"),
                 ContentSeed("TEXT", "When a small っ or Katakana ッ appears before a consonant, you do not pronounce \"tsu.\" Instead, it acts like a tiny dramatic pause, one full rhythmic beat that doubles the consonant sound right after it…\n"),
                 ContentSeed("EXAMPLE", "いって\n" +
                         "(to go)\n" +
                         "かって\n" +
-                        "(to buy)\n")
+                        "(to buy)")
             )
         ),
         TopicSeed(
@@ -271,17 +271,17 @@ object CurriculumN5Data {
                 ContentSeed("EXAMPLE", "そ → ソ\n" +
                         "し → シ\n" +
                         "ん → ン\n" +
-                        "つ → ツ\n"),
+                        "つ → ツ"),
                 ContentSeed("TEXT", "To differentiate ソ (so), シ (shi), ン (n), and ツ (tsu) in Katakana, group them into two pairs based on stroke direction and alignment. This is the most common problem faced by every single beginner as well, all you need to do is to compare the characteristics of each…\n"),
 
                 ContentSeed("HEADER", "ソ (so) vs. ツ (tsu)\n"),
                 ContentSeed("TEXT", "In this pair, the short strokes sit side-by-side at the top, and the long sweep pulls downward from top to bottom.\n"),
                 ContentSeed("EXAMPLE", "___\n" +
-                        "ソ \n"),
+                        "ソ "),
                 ContentSeed("TEXT", "1 short drop on the left + 1 long sweep pulling down-left from the top right. \n"),
                 ContentSeed("TEXT", "Think of そ (hiragana so) — the top part of そ has a single downward slant\n"),
                 ContentSeed("EXAMPLE", "___ \n" +
-                        "ツ \n"),
+                        "ツ "),
                 ContentSeed("TEXT", "2 short drops side-by-side at the top + 1 long sweep pulling down-left from the top right. \n"),
                 ContentSeed("TEXT", "Think of つ (hiragana tsu) — picture three raindrops falling straight down into a bowl. \n"),
 
@@ -296,11 +296,11 @@ object CurriculumN5Data {
 
                 ContentSeed("HEADER", "ン (n) vs ソ (so)\n"),
                 ContentSeed("TEXT", "Zooming in specifically on ソ (so) vs. ン (n): both have 2 strokes, which is why they trip up almost every learner when reading printed fonts.\n"),
-                ContentSeed("EXAMPLE", "|ン\n"),
+                ContentSeed("EXAMPLE", "|ン"),
                 ContentSeed("TEXT", "Left-aligned\n"),
                 ContentSeed("TEXT", "Think of it as a dot, going up a steeper slope\n"),
                 ContentSeed("EXAMPLE", "___\n" +
-                        "ソ\n"),
+                        "ソ"),
                 ContentSeed("TEXT", "Top-aligned \n"),
                 ContentSeed("TEXT", "This of it as a do coming down from steeper slope \n"),
 
@@ -309,7 +309,7 @@ object CurriculumN5Data {
                 ContentSeed("EXAMPLE", "め vs ぬ"),
                 ContentSeed("TEXT", "There’s only the visual difference between them…\n"),
                 ContentSeed("TEXT", "- ぬ (nu) has a loop like a pigtail. Ends with a small curl/loop at the bottom right.\n"),
-                ContentSeed("TEXT", "- め (me) has no loop bug a clean sweep. Sweeps smoothly down and finishes with an open curve\n"),
+                ContentSeed("TEXT", "- め (me) has no loop bug a clean sweep. Sweeps smoothly down and finishes with an open curve\n")
             )
         ),
         TopicSeed(
@@ -365,23 +365,23 @@ object CurriculumN5Data {
             topicId = 16, themeId = 2, levId = 1, title = "Basic Sentence Structure", orderIndex = 16, hasDailyWords = true,
             contents = listOf(
                 ContentSeed("TEXT", "If you think of Japanese sentences like building blocks…\n"),
-                ContentSeed("EXAMPLE", "Noun + は + Noun + です \n"),
+                ContentSeed("EXAMPLE", "Noun + は + Noun + です "),
                 ContentSeed("TEXT", "is your starter kit. Once you master how to snap these blocks together, and how to flip them into negative and question forms, you can…\n"),
                 ContentSeed("EXAMPLE", "introduce yourself\n" +
                         "identify objects\n" +
                         "talk about your job\n" +
-                        "ask basic questions\n"),
+                        "ask basic questions"),
                 ContentSeed("TEXT", "anywhere in Japan…\n"),
 
                 ContentSeed("HEADER", "The Master Blueprint (Noun₁ は Noun₂ です)\n"),
                 ContentSeed("TEXT", "In Japanese, the verb or \"to be\" marker (です) always sits at the very end of the sentence, acting like a period that adds politeness. Meanwhile, は (pronounced wa when used as a particle!) acts like a flag pointing to your topic…\n"),
                 ContentSeed("EXAMPLE", "私は ABKの 学生です。\n" +
-                        "(I am a student at ABK)\n"),
+                        "(I am a student at ABK)"),
 
                 ContentSeed("HEADER", "Just Keep This In Mind\n"),
                 ContentSeed("TEXT", "Japanese follows a…\n"),
                 ContentSeed("EXAMPLE", "Subject – Object – Verb \n" +
-                        "(SOV) \n"),
+                        "(SOV) "),
                 ContentSeed("TEXT", "Sentence structure, meaning the main verb always comes at the very end of the sentence\n")
             )
         ),
@@ -446,7 +446,7 @@ object CurriculumN5Data {
                 ContentSeed("EXAMPLE", "何が 食べたいですか？\n(What do you want to eat?)"),
                 ContentSeed("TEXT", "From here, the sentence uses が to emphasise “what” the listener would like to eat. But there’s an exception when を can be omitted…"),
                 ContentSeed("EXAMPLE", "日曜日、何を したいですか？\n(What do you want to do on Sunday?)."),
-                ContentSeed("TEXT", "From here, を is used because します (to do) is an action verb.")
+                ContentSeed("TEXT", "From here, the is used because します (to do) is an action verb.")
             )
         ),
         TopicSeed(
@@ -458,45 +458,45 @@ object CurriculumN5Data {
                 ContentSeed("TEXT", "When counting people, numbers 3 and up are completely regular (さんにん, よにん, note よ instead of yon), but 1 person and 2 people use special native Japanese words!\n"),
                 ContentSeed("EXAMPLE", "1 person = ひとり NOT ichinin!\n" +
                         "2 people = ふたり NOT ninin!\n" +
-                        "…\n"),
+                        "…"),
 
                 ContentSeed("HEADER", "Counting General Objects\n"),
                 ContentSeed("TEXT", "If you ever forget the specific counter for an object, like apples, chairs, bags, or abstract things like questions, use the native Japanese ~つ counter! It works from 1 to 10 and ends with a small っ up to 9…\n"),
                 ContentSeed("EXAMPLE", "1 = ひとつ\n" +
                         "2 = ふたつ\n" +
-                        "…\n"),
+                        "…"),
 
                 ContentSeed("HEADER", "Flat, thin things\n"),
-                ContentSeed("TEXT", "When it comes to anything flat and thin, use ~まい(~枚)...\n"),
+                ContentSeed("TEXT", "When it comes to anything flat and thin, use ~まい(~枚)..."),
                 ContentSeed("EXAMPLE", "(いちまい)\n" +
                         "(にまい)\n" +
                         "(さんまい)\n" +
                         "(よんまい)\n" +
-                        "…\n"),
+                        "…"),
 
                 ContentSeed("HEADER", "Machines & vehicles\n"),
-                ContentSeed("TEXT", "When it comes to any vehicle and machines, use ~だい(~台)...\n"),
+                ContentSeed("TEXT", "When it comes to any vehicle and machines, use ~だい(~台)..."),
                 ContentSeed("EXAMPLE", "いちだい\n" +
                         "にだい\n" +
                         "さんだい\n" +
                         "よんだい\n" +
-                        "…\n"),
+                        "…"),
 
                 ContentSeed("HEADER", "Bound books & notebooks\n"),
-                ContentSeed("TEXT", "As for the things like books or anything that look like books, use ～さつ(~冊)...\n"),
+                ContentSeed("TEXT", "As for the things like books or anything that look like books, use ～さつ(~冊)..."),
                 ContentSeed("EXAMPLE", "いっさつ\n" +
                         "にさつ\n" +
                         "さんさつ\n" +
                         "よんさつ\n" +
-                        "…\n"),
+                        "…"),
 
                 ContentSeed("HEADER", "Small round/compact objects\n"),
-                ContentSeed("TEXT", "As for the things that are rounded or compacted like apples or erasers, use ～こ(~個)...\n"),
+                ContentSeed("TEXT", "As for the things that are rounded or compacted like apples or erasers, use ～こ(~個)..."),
                 ContentSeed("EXAMPLE", "いっこ\t\n" +
                         "にこ\n" +
                         "さんこ\t\n" +
                         "よんこ\n" +
-                        "…\n"),
+                        "…"),
 
                 ContentSeed("HEADER", "Long, cylindrical things\n"),
                 ContentSeed("TEXT", "As for the things that are rounded or compacted like apples or erasers, use ～ほん(~本)..."),
@@ -504,7 +504,7 @@ object CurriculumN5Data {
                         "にほん\n" +
                         "さんぼん\n" +
                         "よんほん\n" +
-                        "…\n"),
+                        "…"),
 
                 ContentSeed("HEADER", "Cups & glasses of drink\n"),
                 ContentSeed("TEXT", "As for anything that is contained in a cup or in a glass, use ～はい(~杯)...\n"),
@@ -512,19 +512,19 @@ object CurriculumN5Data {
                         "にはい\n" +
                         "さんばい\n" +
                         "よんはい\n" +
-                        "…\n"),
+                        "…"),
                 ContentSeed("TEXT", "Notice the Sokuon / Dakuon / Handakuon rules we just learned?! Counters starting with…\n"),
                 ContentSeed("EXAMPLE", "S (さつ)\n" +
                         "K (こ)\n" +
-                        "H (ほん, はい) \n"),
+                        "H (ほん, はい) "),
                 ContentSeed("TEXT", "Always to turn 1, 6, 8, 10 into double consonants (いっ〜, ろっ〜, はっ〜, じゅっ〜), and H (ほん, はい) pops into P (いっぽん) or voices into B (さんぼん, なんぼん)!\n"),
 
                 ContentSeed("HEADER", "Where Does the Counter Go in a Sentence?\n"),
                 ContentSeed("TEXT", "Put the [Number + Counter] right before the verb (no particle needed after the counter!)...\n"),
                 ContentSeed("EXAMPLE", "私は 毎朝、パンを 2まい 食べます。 \n" +
-                        "(Every morning, I eat 2 slices of bread.)\n"),
+                        "(Every morning, I eat 2 slices of bread.)"),
                 ContentSeed("EXAMPLE", "つくえの 上に 本が 3さつ あります。\n" +
-                        " (There are 3 books on the desk.)\n")
+                        " (There are 3 books on the desk.)")
             )
         ),
         TopicSeed(
@@ -540,32 +540,32 @@ object CurriculumN5Data {
                         "4月 (Apr)= しがつ \n" +
                         "7月 (Jul) = しちがつ\n" +
                         "9月 (Sep) = くがつ\n" +
-                        "…\n"),
+                        "…"),
 
                 ContentSeed("HEADER", "Days of the Month (~日)\n"),
                 ContentSeed("TEXT", "This is where the real workout happens! Days 1 through 10 (plus 14, 20, and 24) use special native readings (mostly ending in ~か). All other days simply take…\n"),
-                ContentSeed("EXAMPLE", "Regular Number + にち (nichi)\n"),
+                ContentSeed("EXAMPLE", "Regular Number + にち (nichi)"),
                 ContentSeed("TEXT", "For example…\n"),
                 ContentSeed("EXAMPLE", "1日    ついたち\n" +
                         "2日\tふつか\n" +
                         "3日\tみっか\n" +
-                        "…\n"),
+                        "…"),
                 ContentSeed("TEXT", "14日 and 24日 borrow…\n"),
                 ContentSeed("EXAMPLE", "よっか\n" +
-                        " (じゅうよっか, にじゅうよっか)\n"),
+                        " (じゅうよっか, にじゅうよっか)"),
                 ContentSeed("TEXT", "17日 / 27日 use…\n"),
-                ContentSeed("EXAMPLE", "しち (じゅうしちにち)\n"),
+                ContentSeed("EXAMPLE", "しち (じゅうしちにち)"),
                 ContentSeed("TEXT", "19日 / 29日 use… \n"),
-                ContentSeed("EXAMPLE", "く (じゅうくにち)\n"),
+                ContentSeed("EXAMPLE", "く (じゅうくにち)"),
                 ContentSeed("TEXT", "And 20日 is completely unique…\n"),
-                ContentSeed("EXAMPLE", "はつか!\n"),
+                ContentSeed("EXAMPLE", "はつか!"),
 
                 ContentSeed("HEADER", "Weeks"),
                 ContentSeed("TEXT", "For the weeks, in Japanese uses 週間 (しゅうかん), watch out for Sokuon (small っ) on 1, 8, and 10 weeks (いっ〜, はっ〜, じゅっ〜) because しゅう starts with an S sound…\n"),
                 ContentSeed("EXAMPLE", "1 week    いっしゅうかん (1週間)\n" +
                         "2 weeks      にしゅうかん (2週間)\n" +
                         "3 weeks  さんしゅうかん (3週間)\n" +
-                        "4 weeks  よんしゅうかん (4週間)\n"),
+                        "4 weeks  よんしゅうかん (4週間)"),
                 ContentSeed("TEXT", "Though if you want to express the exact day like Monday to Sunday, in Japanese, all seven days of the week end with 曜日 (ようび), which means \"day of the week,\" preceded by a specific kanji representing a celestial body or element…\n"),
                 ContentSeed("EXAMPLE", "Monday = 月曜日 (げつようび)\n" +
                         "Tuesday = 火曜日 (かようび)\n" +
@@ -573,17 +573,17 @@ object CurriculumN5Data {
                         "Thursday = 木曜日 (もくようび)\n" +
                         "Friday = 金曜日 (きんようび)\n" +
                         "Saturday = 土曜日 (どようび)\n" +
-                        "Sunday = 日曜日 (にちようび)\n"),
+                        "Sunday = 日曜日 (にちようび)"),
 
                 ContentSeed("HEADER", "Putting It Together\n"),
                 ContentSeed("TEXT", "In Japanese, dates always go from biggest unit to smallest unit: Month + Day…\n"),
-                ContentSeed("EXAMPLE", "8月15日 = はちがつ じゅうごにち\n"),
+                ContentSeed("EXAMPLE", "8月15日 = はちがつ じゅうごにち"),
                 ContentSeed("TEXT", "When stating today's date…\n"),
                 ContentSeed("EXAMPLE", "今日は 5月5日 (ごがつ いつか) 子供の日です。\n" +
-                        " (Today is May 5th, Children's Day.)\n"),
+                        " (Today is May 5th, Children's Day.)"),
                 ContentSeed("TEXT", "When an action happens on a specific date, attach the time particle に...\n"),
                 ContentSeed("EXAMPLE", "8月15日に まんがの てんらん会を 見に 行きませんか。\n" +
-                        "(Won't you go see the manga exhibition on August 15th?)\n")
+                        "(Won't you go see the manga exhibition on August 15th?)")
 
             )
         ),
@@ -593,11 +593,11 @@ object CurriculumN5Data {
                 ContentSeed("TEXT", "Remember those classic N5 number blocks we just mastered? \n"),
                 ContentSeed("EXAMPLE", "Counting apples (~つ)\n" +
                         "Calendar dates (~日)\n" +
-                        "Days of the week (~曜日)\n"),
+                        "Days of the week (~曜日)"),
                 ContentSeed("TEXT", "They are essential, because in real life whether you're catching the last Shinkansen to Tokyo, meeting a friend at 8:00 sharp in front of Ueno Station, or racing against a ticking timer, the Japanese time is built by snapping together…\n"),
                 ContentSeed("EXAMPLE", "hours (~時)\n" +
                         "minutes (~分)\n" +
-                        "seconds (~秒)\n"),
+                        "seconds (~秒)"),
                 ContentSeed("TEXT", "with a few sneaky sound-change twists…\n"),
 
                 ContentSeed("HEADER", "Clock Time (~時 / ~じ) & Duration (~時間 / ~じかん)\n"),
@@ -605,13 +605,13 @@ object CurriculumN5Data {
                 ContentSeed("EXAMPLE", "1 = いちじ (1:00)/いちじかん (1 hr)\n" +
                         "2 = にじ (2:00)/にじかん (2 hrs)\n" +
                         "3 = さんじ (3:00)/さんじかん (3 hrs)\n" +
-                        "…\n"),
+                        "…"),
                 ContentSeed("TEXT", "Half past (~半 / han): Add はん right after the hour…\n"),
                 ContentSeed("EXAMPLE", "9時半 \n" +
-                        "(9:30)\n"),
+                        "(9:30)"),
                 ContentSeed("TEXT", "AM / PM will be put ごぜん (AM) or ごご (PM) before the hour…\n"),
                 ContentSeed("EXAMPLE", "ごぜん 9じ \n" +
-                        "(9:00 AM)\n"),
+                        "(9:00 AM)"),
 
                 ContentSeed("HEADER", "Minutes (~分 / ~ふん) \n"),
                 ContentSeed("TEXT", "Remember our Sokuon (small っ) and Handakuon (゜ P-sound) lesson? Minutes are their favorite playground! Because 分 starts with an F/H sound (ふん), certain numbers force it to pop into ぷん...\n"),
@@ -620,7 +620,7 @@ object CurriculumN5Data {
                         "3分\tさんぷん\n" +
                         "…"),
                 ContentSeed("TEXT", "Just like ~時間, you can optionally add かん (間) to emphasize duration…\n"),
-                ContentSeed("EXAMPLE", "10分間 = \"for 10 minutes\"\n"),
+                ContentSeed("EXAMPLE", "10分間 = \"for 10 minutes\""),
                 ContentSeed("TEXT", "though 10分 alone works for both clock minutes and duration!\n"),
 
                 ContentSeed("HEADER", "Seconds (~秒 / ~びょう) \n"),
@@ -630,7 +630,7 @@ object CurriculumN5Data {
                         "3 seconds: さんびょう (3秒)\n" +
                         "4 seconds: よんびょう (4秒)\n" +
                         "5 seconds: ごびょう (5秒)\n" +
-                        "6 seconds: ろくびょう (6秒)\n")
+                        "6 seconds: ろくびょう (6秒)")
             )
         ),
         TopicSeed(
@@ -725,7 +725,7 @@ object CurriculumN5Data {
                         "or \n" +
                         "\n" +
                         "8月15日に まんがの てんらん会を 見に 行きませんか \n" +
-                        "(Won't you go see the manga exhibition on August 15th?) \n"),
+                        "(Won't you go see the manga exhibition on August 15th?) "),
                 ContentSeed("TEXT", "Boarding vehicles (N + に + 乗ります): marks the vehicle you get onto, such as…\n"),
                 ContentSeed("EXAMPLE", "バスに 乗ります \n" +
                         "(I get on the bus) \n" +
@@ -733,7 +733,7 @@ object CurriculumN5Data {
                         "or \n" +
                         "\n" +
                         "森下駅まで 行って、地下鉄に 乗りました \n" +
-                        "(I went to Morishita Station and got on the subway) \n"),
+                        "(I went to Morishita Station and got on the subway) "),
                 ContentSeed("TEXT", "Target/Recipient of an action: marks the person you meet, ask, or receive something from, such as…\n"),
                 ContentSeed("EXAMPLE", "先生に 聞きます \n" +
                         "(I ask the teacher)\n" +
@@ -741,7 +741,7 @@ object CurriculumN5Data {
                         "or\n" +
                         "\n" +
                         "兄に チケットを 2まい もらいました \n" +
-                        "(I received two tickets from my older brother) \n")
+                        "(I received two tickets from my older brother) ")
             )
         ),
         TopicSeed(
@@ -773,40 +773,40 @@ object CurriculumN5Data {
             topicId = 25, themeId = 2, levId = 1, title = "Additional Particles", orderIndex = 25, hasDailyWords = true,
             contents = listOf(
                 ContentSeed("TEXT", "Remember those classic N5 particle building blocks we tackled earlier…\n"),
-                ContentSeed("EXAMPLE", "は and が \n"),
+                ContentSeed("EXAMPLE", "は and が "),
                 ContentSeed("TEXT", "Which set the stage and shining spotlights on your sentences? They give you the basic skeleton, but in real life Japanese speakers snap on a set of high utility \"modifier particles\" to add extras, give non-exhaustive examples, offer choices, and set strict limits…\n"),
 
                 ContentSeed("HEADER", "も — \"Also / Too\"\n"),
                 ContentSeed("TEXT", "Think of も as a \"me too!\" sticker that replaces は, が, or を when the same statement applies to an additional person or thing…\n"),
-                ContentSeed("EXAMPLE", "Noun + も...\n"),
+                ContentSeed("EXAMPLE", "Noun + も..."),
                 ContentSeed("TEXT", "For example…\n"),
                 ContentSeed("EXAMPLE", "パンダも いますよ。 \n" +
-                        "(There are pandas too, you know!)\n"),
+                        "(There are pandas too, you know!)"),
                 ContentSeed("TEXT", "Attach も to a question word + negative verb to mean \"not at all / nobody / nowhere\" …\n"),
                 ContentSeed("EXAMPLE", "公園に だれも いません \n" +
-                        "(There is nobody in the park.)\n"),
+                        "(There is nobody in the park.)"),
 
                 ContentSeed("HEADER", "や — \"And ~, “\n"),
                 ContentSeed("TEXT", "When listing items, と (and) lists everything completely…\n"),
                 ContentSeed("EXAMPLE", "AとB = A and B, nothing else"),
                 ContentSeed("TEXT", "When you just want to name a few examples out of many, snap in や, often paired with など " + '"' + "etc." + '"' + " at the end of the list, for example…\n"),
-                ContentSeed("EXAMPLE", "Noun A + や + Noun B + (など)\n"),
+                ContentSeed("EXAMPLE", "Noun A + や + Noun B + (など)"),
                 ContentSeed("EXAMPLE", "お菓子や お酒などを 買いました。 \n" +
-                        "(I bought snacks, alcohol, and things like that.)\n"),
+                        "(I bought snacks, alcohol, and things like that.)"),
 
                 ContentSeed("HEADER", "か— \"Or\"\n"),
                 ContentSeed("TEXT", "You already know か at the end of a sentence turns it into a question (ありますか。). When you put か between two nouns, it turns into \"or\"...\n"),
-                ContentSeed("EXAMPLE", "Noun A + か + Noun B\n"),
+                ContentSeed("EXAMPLE", "Noun A + か + Noun B"),
                 ContentSeed("TEXT", "For example, \n"),
                 ContentSeed("EXAMPLE", "朝ご飯は パンか ご飯を 食べます。\n" +
-                        " (For breakfast, I eat bread or rice.)\n"),
+                        " (For breakfast, I eat bread or rice.)"),
 
                 ContentSeed("HEADER", "だけ — \"Only / Just\" "),
                 ContentSeed("TEXT", "When you want to draw a strict boundary around a quantity, time, or item \"nothing more than this!\" attach だけ right after a noun or number + counter…"),
-                ContentSeed("EXAMPLE", "Noun / Counter + だけ\n"),
+                ContentSeed("EXAMPLE", "Noun / Counter + だけ"),
                 ContentSeed("TEXT", "For example, \n"),
                 ContentSeed("EXAMPLE", "りんごを 1つだけ 買いました。\n" +
-                        "(I bought only 1 apple.)\n")
+                        "(I bought only 1 apple.)")
             )
         ),
         TopicSeed(
@@ -817,37 +817,37 @@ object CurriculumN5Data {
 
                 ContentSeed("HEADER", "Ownership & Possession\n"),
                 ContentSeed("TEXT", "The most famous job of の is showing who owns what. Just put the owner first, snap on の, and put the item second…\n"),
-                ContentSeed("EXAMPLE", "Owner (Noun 1) + の + Thing (Noun 2)\n"),
+                ContentSeed("EXAMPLE", "Owner (Noun 1) + の + Thing (Noun 2)"),
                 ContentSeed("TEXT", "For example…\n"),
                 ContentSeed("EXAMPLE", "これは 私の 本です。 \n" +
-                        "(This is my book.)\n"),
+                        "(This is my book.)"),
 
                 ContentSeed("HEADER", "Category, Material, Origin & Affiliation"),
                 ContentSeed("TEXT", "Here is where English uses adjectives or prepositions like \"a Japanese car\", \"a paper cup\", \"a student of ABK\", while Japanese simply snaps two nouns together with の, for example…\n"),
                 ContentSeed("EXAMPLE", "あれは 日本の 車ですか。 \n" +
-                        "(Is that a Japanese car?)\n"),
+                        "(Is that a Japanese car?)"),
                 ContentSeed("EXAMPLE", "紙の コップと 100円の ノートを 買いました。\n" +
-                        "(I bought a paper cup and a 100-yen notebook.)\n"),
+                        "(I bought a paper cup and a 100-yen notebook.)"),
 
                 ContentSeed("HEADER", "Dropping the Second Noun\n"),
                 ContentSeed("TEXT", "There’s a huge conversational lifesaver, when both people already know what noun you are talking about like umbrella, car, or dictionary, you drop the second noun and let の stand in as \"one\"...\n"),
-                ContentSeed("EXAMPLE", "Noun 1 + の + Noun 2 → Noun 1 + の\n"),
+                ContentSeed("EXAMPLE", "Noun 1 + の + Noun 2 → Noun 1 + の"),
                 ContentSeed("TEXT", "For example…\n"),
                 ContentSeed("EXAMPLE", "A: これは だれの ペンですか。 \n" +
                         "(Whose pen is this?)\n" +
                         "\n" +
                         "B: 先生のです。 \n" +
-                        "(It's the teacher's [pen].)\n"),
+                        "(It's the teacher's [pen].)"),
                 ContentSeed("TEXT", "You can even attach の after い-adjectives and な-adjectives to mean \"the [adjective] one\"...\n"),
                 ContentSeed("EXAMPLE", "この 黒いの = \"this black one\"\n" +
                         "もっと 安いの = \"a cheaper one\"\n" +
-                        "じょうぶなの = \"a sturdy one\"\n"),
+                        "じょうぶなの = \"a sturdy one\""),
 
                 ContentSeed("HEADER", "Classic Trap Alert\n"),
                 ContentSeed("TEXT", "Never put の between an い-adjective and a noun! Only Nouns use の before another noun like な-adjectives use な, and い-adjectives attach directly…\n"),
                 ContentSeed("EXAMPLE", "❌ 大きいの かばん\n" +
                         "⭕ 大きい かばん \n" +
-                        "(a big bag)\n"),
+                        "(a big bag)"),
                 ContentSeed("TEXT", "Don’t worry, as for the adjectives, we will discuss further more in the topics later…\n")
 
             )
@@ -859,25 +859,25 @@ object CurriculumN5Data {
                 ContentSeed("EXAMPLE", "どこ\n" +
                         "どちら\n" +
                         "どれ\n" +
-                        "…\n"),
+                        "…"),
                 ContentSeed("TEXT", "Yes, these are the question words, but of course, you need more to master asking questions…\n"),
 
                 ContentSeed("HEADER", "Question Words Stay in Place\n"),
                 ContentSeed("TEXT", "Unlike English, where you yank question words to the very front of the sentence…\n"),
                 ContentSeed("EXAMPLE", "\"What is this?\"\n" +
-                        "\"How much is it?\"\n"),
+                        "\"How much is it?\""),
                 ContentSeed("TEXT", "In Japanese, you just drop the question word right into the exact spot where the answer goes, and tack か onto the end of the sentence, like…\n"),
                 ContentSeed("EXAMPLE", "Not Questioning: テストは 来週の木曜日 です。\n" +
-                        "(The test is next Thursday.)\n"),
+                        "(The test is next Thursday.)"),
                 ContentSeed("EXAMPLE", "Question: テストは いつ ですか。 \n" +
-                        "(When is the test?)\n"),
+                        "(When is the test?)"),
 
                 ContentSeed("HEADER", "何 (なに / なん)\tWhat\n"),
                 ContentSeed("EXAMPLE", "A: それは 何の ざっしですか。\n" +
                         " (What kind of magazine is that?)\n" +
                         "\n" +
                         "B: 車の ざっしです。 \n" +
-                        "(It's a car magazine.)\n"),
+                        "(It's a car magazine.)"),
 
                 ContentSeed("HEADER", "誰 (だれ) Who\n"),
                 ContentSeed("TEXT", "Or you can use どなた for more polite tone… \n"),
@@ -885,19 +885,19 @@ object CurriculumN5Data {
                         " (Who is that person? )\n" +
                         "\n" +
                         "B: 西川さんです。 \n" +
-                        "(It's Mr. Nishikawa.)\n"),
+                        "(It's Mr. Nishikawa.)"),
 
                 ContentSeed("HEADER", "いつ When\n"),
                 ContentSeed("EXAMPLE", "A: これは いくらですか。\n" +
                         " (How much is this?)\n" +
                         "\n" +
-                        "B: 350円です。\n"),
+                        "B: 350円です。"),
 
                 ContentSeed("HEADER", "いくら\tHow much\n"),
                 ContentSeed("EXAMPLE", "A: これは いくらですか。\n" +
                         " (How much is this?)\n" +
                         "\n" +
-                        "B: 350円です。\n")
+                        "B: 350円です。")
             )
         ),
         TopicSeed(
@@ -926,31 +926,31 @@ object CurriculumN5Data {
 
                 ContentSeed("HEADER", "\"イ-ます\" Verbs"),
                 ContentSeed("TEXT", "Most verbs that have an \"i\" sound (い, き, ぎ, し, ち, に, び, み, り) right before ます..."),
-                ContentSeed("EXAMPLE", "う → い + ます: いう → いいます (say) \n"),
-                ContentSeed("EXAMPLE", "く → き + ます: かく → かきます (write) \n"),
-                ContentSeed("EXAMPLE", "ぐ → ぎ + ます: ぬぐ → ぬぎます (take off)\n"),
-                ContentSeed("EXAMPLE", "す → し + ます: はなす → はなします (speak)\n"),
-                ContentSeed("EXAMPLE", "つ → ち + ます: たつ → たちます (stand)\n"),
-                ContentSeed("EXAMPLE", "ぬ → に + ます: しぬ → しにます (die)\n"),
-                ContentSeed("EXAMPLE", "ぶ → び + ます: あそぶ → あそびます (play)\n"),
-                ContentSeed("EXAMPLE", "む → み + ます: よむ → よみます (read)\n"),
-                ContentSeed("EXAMPLE", "る → り + ます: かえる → かえります (return home)\n"),
+                ContentSeed("EXAMPLE", "う → い + ます: いう → いいます (say) "),
+                ContentSeed("EXAMPLE", "く → き + ます: かく → かきます (write) "),
+                ContentSeed("EXAMPLE", "ぐ → ぎ + ます: ぬぐ → ぬぎます (take off)"),
+                ContentSeed("EXAMPLE", "す → し + ます: はなす → はなします (speak)"),
+                ContentSeed("EXAMPLE", "つ → ち + ます: たつ → たちます (stand)"),
+                ContentSeed("EXAMPLE", "ぬ → に + ます: しぬ → しにます (die)"),
+                ContentSeed("EXAMPLE", "ぶ → び + ます: あそぶ → あそびます (play)"),
+                ContentSeed("EXAMPLE", "む → み + ます: よむ → よみます (read)"),
+                ContentSeed("EXAMPLE", "る → り + ます: かえる → かえります (return home)"),
 
                 ContentSeed("HEADER", "\"エ-ます\" Verbs"),
                 ContentSeed("TEXT", "All Group 2 verbs end in 「る」 in their dictionary form (preceded by an e or i sound). You do not change any rows—just drop る and replace it with ます:"),
-                ContentSeed("EXAMPLE", "「〜える」: たべる → たべます (eat) \n"),
-                ContentSeed("EXAMPLE", "「〜いる」: おきる → おきます (wake up)\n"),
+                ContentSeed("EXAMPLE", "「〜える」: たべる → たべます (eat) "),
+                ContentSeed("EXAMPLE", "「〜いる」: おきる → おきます (wake up)"),
 
                 ContentSeed("HEADER", "Irregular Verbs"),
                 ContentSeed("TEXT", "There are only two irregular verbs along with Noun + します action verbs…"),
-                ContentSeed("EXAMPLE", "くる → きます (come)\n"),
-                ContentSeed("EXAMPLE", "する → します (do)\n"),
+                ContentSeed("EXAMPLE", "くる → きます (come)"),
+                ContentSeed("EXAMPLE", "する → します (do)"),
                 ContentSeed("TEXT", "including Noun + する verbs like…"),
                 ContentSeed("EXAMPLE", "べんきょうする → べんきょうします (study)"),
                 ContentSeed("TEXT", "You don’t need to memorize all of the verbs, you will get used to it once you practice more in the upcoming lessons, all\nyou need is the concept of how the word changes. So next time if you come across an uncertain word, ask yourself…"),
-                ContentSeed("EXAMPLE", "Does it end in る? \n"),
-                ContentSeed("EXAMPLE", "Does it end in くる or する? → Change to きます or します.\n"),
-                ContentSeed("EXAMPLE", "Does it end in anything other than る (う, く, ぐ, す, つ, ぬ, ぶ, む)?\n")
+                ContentSeed("EXAMPLE", "Does it end in る? "),
+                ContentSeed("EXAMPLE", "Does it end in くる or する? → Change to きます or します."),
+                ContentSeed("EXAMPLE", "Does it end in anything other than る (う, く, ぐ, す, つ, ぬ, ぶ, む)?")
             )
         ),
         TopicSeed(
@@ -981,43 +981,43 @@ object CurriculumN5Data {
 
                 ContentSeed("HEADER", "\"イ-ます\" Verbs"),
                 ContentSeed("TEXT", "Shift the final \"u\" sound down to the \"a\" sound in the same hiragana row and attach ない — with one crucial exception: verbs ending in う change to わ (not あ) before ない."),
-                ContentSeed("EXAMPLE", "う → わない: いう → いわない (not say) \n"),
-                ContentSeed("EXAMPLE", "く → かない: かく → かかない (not write)\n"),
-                ContentSeed("EXAMPLE", "ぐ → がない: ぬぐ → ぬがない (not take off) \n"),
-                ContentSeed("EXAMPLE", "す → さない: はなす → はなさない (not speak)\n"),
-                ContentSeed("EXAMPLE", "つ → たない: たつ → たたない (not stand)\n"),
-                ContentSeed("EXAMPLE", "ぬ → なない: しぬ → しなない (not die)\n"),
-                ContentSeed("EXAMPLE", "ぶ → ばない: あそぶ → あそばない (not play) \n"),
-                ContentSeed("EXAMPLE", "む → まない: よむ → よまない (not read)\n"),
-                ContentSeed("EXAMPLE", "る → らない: かえる → かえらない (not return) \n"),
+                ContentSeed("EXAMPLE", "う → わない: いう → いわない (not say) "),
+                ContentSeed("EXAMPLE", "く → かない: かく → かかない (not write)"),
+                ContentSeed("EXAMPLE", "ぐ → がない: ぬぐ → ぬがない (not take off) "),
+                ContentSeed("EXAMPLE", "す → さない: はなす → はなさない (not speak)"),
+                ContentSeed("EXAMPLE", "つ → たない: たつ → たたない (not stand)"),
+                ContentSeed("EXAMPLE", "ぬ → なない: しぬ → しなない (not die)"),
+                ContentSeed("EXAMPLE", "ぶ → ばない: あそぶ → あそばない (not play) "),
+                ContentSeed("EXAMPLE", "む → まない: よむ → よまない (not read)"),
+                ContentSeed("EXAMPLE", "る → らない: かえる → かえらない (not return) "),
 
                 ContentSeed("HEADER", "\"エ-ます\" Verbs"),
-                ContentSeed("EXAMPLE", "たべる → たべない (not eat)\n"),
-                ContentSeed("EXAMPLE", "ねる → ねない (not sleep)\n"),
-                ContentSeed("EXAMPLE", "おきる → おきない (not wake up)\n"),
-                ContentSeed("EXAMPLE", "みる → みない (not see/watch)\n"),
-                ContentSeed("EXAMPLE", "あびる → あびない (not take a shower)\n"),
+                ContentSeed("EXAMPLE", "たべる → たべない (not eat)"),
+                ContentSeed("EXAMPLE", "ねる → ねない (not sleep)"),
+                ContentSeed("EXAMPLE", "おきる → おきない (not wake up)"),
+                ContentSeed("EXAMPLE", "みる → みない (not see/watch)"),
+                ContentSeed("EXAMPLE", "あびる → あびない (not take a shower)"),
 
                 ContentSeed("HEADER", "Irregular Verbs"),
-                ContentSeed("EXAMPLE", "くる → こない (not come)\n"),
-                ContentSeed("EXAMPLE", "する → しない (not do)\n"),
+                ContentSeed("EXAMPLE", "くる → こない (not come)"),
+                ContentSeed("EXAMPLE", "する → しない (not do)"),
 
                 ContentSeed("HEADER", "But when it comes to あります"),
                 ContentSeed("TEXT", "Plain negative form of あります which means exist or have is simply ない not あらない which sound rediculous. Or if you want to be polite, just say ありません. So keep in mind…\n"),
-                ContentSeed("EXAMPLE", "~あります → ~ない / ~ありません\n"),
+                ContentSeed("EXAMPLE", "~あります → ~ない / ~ありません"),
                 ContentSeed("TEXT", "But don’t worry, we will talk about this later…\n"),
 
                 ContentSeed("HEADER", "When Asking Someone Not To"),
                 ContentSeed("TEXT", "To ask someone not to do something, often paired with the particle は or が for contrast…\n"),
-                ContentSeed("EXAMPLE", "ここで およがないでください \n (Please do not swim here) \n"),
+                ContentSeed("EXAMPLE", "ここで およがないでください \n (Please do not swim here) "),
                 ContentSeed("TEXT", "or"),
-                ContentSeed("EXAMPLE", "本は見ないでください \n (Please do not look at your book) \n"),
+                ContentSeed("EXAMPLE", "本は見ないでください \n (Please do not look at your book) "),
                 ContentSeed("TEXT", "But when speaking casually with friends or family instead of polite 〜ません, for example…\n"),
-                ContentSeed("EXAMPLE", "行きません (polite) → 行かない (plain/casual) \n"),
+                ContentSeed("EXAMPLE", "行きません (polite) → 行かない (plain/casual) "),
 
                 ContentSeed("HEADER", "Sometimes it’s an invitation:\n"),
                 ContentSeed("TEXT", "Used with rising intonation in casual speech to invite a friend to do something…\n"),
-                ContentSeed("EXAMPLE", "公園で おべんとう、食べない? \n (Won't you eat a bento at the park?)\n"),
+                ContentSeed("EXAMPLE", "公園で おべんとう、食べない? \n (Won't you eat a bento at the park?)"),
                 ContentSeed("TEXT", "From here, you’re not being told “not to eat at the park near the station”, you’re being invited to eat together with the park. \n")
             )
         ),
@@ -1032,11 +1032,11 @@ object CurriculumN5Data {
                 ContentSeed("EXAMPLE", "いう → いった (said) \n" +
                         "たつ → たった (stood)\n" +
                         "かえる → かえった (returned)\n" +
-                        "もつ → もった (held)\n"),
+                        "もつ → もった (held)"),
                 ContentSeed("TEXT", "〜む / 〜ぶ / 〜ぬ → 〜んだ\n"),
                 ContentSeed("EXAMPLE", "あそぶ → あそんだ (played)\n" +
                         "しぬ → しんだ (died) \n" +
-                        "よぶ → よんだ (called)\n"),
+                        "よぶ → よんだ (called)"),
                 ContentSeed("TEXT", "〜く → 〜いた\n"),
                 ContentSeed("EXAMPLE", "" +
                         "かく → かいた (wrote)\n" +
@@ -1045,39 +1045,39 @@ object CurriculumN5Data {
                 ),
                 ContentSeed("TEXT", " Of course the exception we’ve been talking about: いく (to go) → いった (went)\n"),
                 ContentSeed("TEXT", "〜ぐ → 〜いだ\n"),
-                ContentSeed("EXAMPLE", "ぬぐ → ぬいだ (took off)\n"),
+                ContentSeed("EXAMPLE", "ぬぐ → ぬいだ (took off)"),
                 ContentSeed("TEXT", "〜す → 〜した\n"),
-                ContentSeed("EXAMPLE", "はなす → はなした (spoke)\n"),
+                ContentSeed("EXAMPLE", "はなす → はなした (spoke)"),
                 ContentSeed("TEXT", "~る → ~た \n"),
                 ContentSeed("EXAMPLE", " たべる → たべた (ate)\n" +
                         "おりる → おりた (got off)\n" +
-                        "いる → いた (existed) \n"),
+                        "いる → いた (existed) "),
 
                 ContentSeed("TEXT", "But of course, there will be irregular forms like…\n"),
                 ContentSeed("EXAMPLE", "くる → きた (came)\n" +
-                        "する → した (did)\n"),
+                        "する → した (did)"),
                 ContentSeed("TEXT", "So based on what we learned previously, any verbs that end with ~する, will just be simply changed to ~した. For example…\n"),
-                ContentSeed("EXAMPLE", "勉強する (study) → 勉強した (studied)\n"),
+                ContentSeed("EXAMPLE", "勉強する (study) → 勉強した (studied)"),
 
                 ContentSeed("HEADER", "How to Conjugate into the なかった-form \n"),
                 ContentSeed("TEXT", "To form the plain past negative なかった-form, take the verb's ない-form and change the final 〜い to 〜かっ, replacing polite 〜ませんでした. For example…\n"),
-                ContentSeed("EXAMPLE", "いかない → いかなかった (didn’t go) \n"),
-                ContentSeed("EXAMPLE", "たべない → たべなかった (didn’t eat) \n"),
-                ContentSeed("EXAMPLE", "こない → こなかった (didn’tcome)\n"),
-                ContentSeed("EXAMPLE", "しない → しなかった (did not do) \n"),
-                ContentSeed("EXAMPLE", "ありませんでした → なかった (didn’t exist / didn’t have) \n"),
+                ContentSeed("EXAMPLE", "いかない → いかなかった (didn’t go) "),
+                ContentSeed("EXAMPLE", "たべない → たべなかった (didn’t eat) "),
+                ContentSeed("EXAMPLE", "こない → こなかった (didn’tcome)"),
+                ContentSeed("EXAMPLE", "しない → しなかった (did not do) "),
+                ContentSeed("EXAMPLE", "ありませんでした → なかった (didn’t exist / didn’t have) "),
 
                 ContentSeed("HEADER", "Important Grammar Rule: \n"),
                 ContentSeed("TEXT", "Past Tense with Nouns and Adjectives but when speaking casually about the past without verbs or plain past forms for adjectives and nouns…\n"),
                 ContentSeed("TEXT", "い-adjectives: \n"),
                 ContentSeed("EXAMPLE", "おおきかったです → おおきかった (was big) \n" +
-                        "おおきくなかったです → おおきくなかった (was not big)\n"),
+                        "おおきくなかったです → おおきくなかった (was not big)"),
                 ContentSeed("TEXT", "な-adjectives: \n"),
                 ContentSeed("EXAMPLE", "しずかでした → しずかだった (was quiet) \n" +
-                        "しずかじゃありませんでした → しずかじゃなかった (was not quiet)\n"),
+                        "しずかじゃありませんでした → しずかじゃなかった (was not quiet)"),
                 ContentSeed("TEXT", "Nouns"),
                 ContentSeed("EXAMPLE", "あめでした → あめだった (was rain) \n" +
-                        "あめじゃありませんでした → あめじゃなかった (was not rain)\n")
+                        "あめじゃありませんでした → あめじゃなかった (was not rain)")
                 )
         ),
         TopicSeed(
@@ -1088,48 +1088,48 @@ object CurriculumN5Data {
                 ContentSeed("TEXT", "There are four patterns depending on whether you are introducing what is in a place or stating where a specific thing/person is located:"),
                 ContentSeed("TEXT", "Pattern 1: Place + に + Thing + が + あります, used when describing what exists in a location, such as…\n"),
                 ContentSeed("EXAMPLE", "れいぞうこの 中に 牛乳や たまごなどが あります \n" +
-                        "(Inside the refrigerator, there is milk, eggs, etc.) \n"),
+                        "(Inside the refrigerator, there is milk, eggs, etc.) "),
                 ContentSeed("TEXT", "Pattern 2: Place + に + Person / Animal + が + います, used when stating who or what animal is in a location, such as…\n"),
                 ContentSeed("EXAMPLE","あそこに 山田さんが います \n" +
-                        "(Mr. Yamada is over there) \n"),
+                        "(Mr. Yamada is over there) "),
                 ContentSeed("TEXT", "Pattern 3: Thing + は + Place + に + あります, used when the object is already the topic and you want to state its location, such as…\n"),
-                ContentSeed("EXAMPLE", "A: カメラは どこに ありますか?\n (A: Where is the camera?) \n\n B: かばんの 中に あります。\n(B: It is inside the bag.) \n"),
+                ContentSeed("EXAMPLE", "A: カメラは どこに ありますか?\n (A: Where is the camera?) \n\n B: かばんの 中に あります。\n(B: It is inside the bag.) "),
                 ContentSeed("TEXT", "Pattern 4: Person / Animal + は + Place + に + います, used when the person or animal is the topic and you want to state where they are, such as…\n"),
                 ContentSeed("EXAMPLE", "A: 山田さんは どこに いますか?\n (A: Where is Mr. Yamada?) \n\n  B: あそこに います。 \n\n(B: He is over there.) \n \n"),
 
                 ContentSeed("HEADER", "What if You Wanna Say Don’t Have?\n"),
-                ContentSeed("EXAMPLE", "あります → ありません (polite negative) / ない (plain negative\n"),
-                ContentSeed("EXAMPLE", "います → いません (polite negative) / いない (plain negative) \n"),
+                ContentSeed("EXAMPLE", "あります → ありません (polite negative) / ない (plain negative"),
+                ContentSeed("EXAMPLE", "います → いません (polite negative) / いない (plain negative) "),
 
                 ContentSeed("HEADER", "What if You Wanna Say It’s Already There?\n"),
-                ContentSeed("EXAMPLE", "あります → あった (plain past) / なかった (plain past negative) \n"),
-                ContentSeed("EXAMPLE", "います → いた (plain past) / いなかった (plain past negative) \n"),
+                ContentSeed("EXAMPLE", "あります → あった (plain past) / なかった (plain past negative) "),
+                ContentSeed("EXAMPLE", "います → いた (plain past) / いなかった (plain past negative) "),
 
                 ContentSeed("HEADER", "When it Comes To Essential Location\n"),
                 ContentSeed("TEXT", "To describe exact positions with あります and います, place の after the reference object…\n"),
                 ContentSeed("TEXT", "Basic directions & positions: \n"),
                 ContentSeed("EXAMPLE", "つくえの 上に 本が あります \n" +
-                        "(There is a book on the desk) \n"),
+                        "(There is a book on the desk) "),
                 ContentSeed("TEXT", "Proximity & between: \n"),
                 ContentSeed("EXAMPLE", "車のそばに 犬が います \n" +
-                        "(There is a dog beside the car) \n"),
+                        "(There is a dog beside the car) "),
                 ContentSeed("TEXT", "Compass directions: \n"),
                 ContentSeed("EXAMPLE", "大阪の 北に 京都が あります \n" +
-                        "(To the north of Osaka is Kyoto) \n"),
+                        "(To the north of Osaka is Kyoto) "),
 
                 ContentSeed("HEADER", "Polite Variations That You Must Know\n"),
                 ContentSeed("TEXT", "Imagine when asking a shop clerk if an item is in stock, you say…\n"),
                 ContentSeed("EXAMPLE", "電子辞書、ありますか。\n" +
-                        "(Do you have electronic dictionaries? )\n"),
+                        "(Do you have electronic dictionaries? )"),
                 ContentSeed("TEXT", "The clerk replies politely using ございます, you probably hear them say…\n"),
                 ContentSeed("EXAMPLE", "はい、ございます。\n" +
-                        "(Yes, we have them)\n"),
+                        "(Yes, we have them)"),
                 ContentSeed("TEXT", "ございます is the most common way of speaking when communicating with the guest, even though あります can be understood well, yet polite way of speaking delights the customers. \n"),
 
                 ContentSeed("HEADER", "One More Thing…\n"),
                 ContentSeed("TEXT", "I might being talkative, but you need to be careful when you use it with に and で. But in short. always use に for the location where something/someone exists…\n"),
                 ContentSeed("EXAMPLE", "教室に います\n" +
-                        "(In the classroom)\n"),
+                        "(In the classroom)"),
                 ContentSeed("TEXT", "Never で which is only for where an action takes place. Because when you use で, a certain action must be performed like study or reading.\n")
             )
         ),
@@ -1140,43 +1140,43 @@ object CurriculumN5Data {
 
                 ContentSeed("HEADER", "Wanting a Thing (Noun): 〜がほしいです\n"),
                 ContentSeed("TEXT", "When you want to express that you want something like an object, just stick to this formula…\n"),
-                ContentSeed("EXAMPLE", "N + が + ほしいです \n"),
+                ContentSeed("EXAMPLE", "N + が + ほしいです "),
                 ContentSeed("TEXT", "For example, \n"),
                 ContentSeed("EXAMPLE", "私は 新しい パソコンが ほしいです \n" +
-                        "(I want a new PC) \n"),
+                        "(I want a new PC) "),
                 ContentSeed("TEXT", "Just remember, never use with verbs. Do not attach がほしいです to an action.\n"),
 
                 ContentSeed("HEADER", "Wanting to Do an Action (Verb): 〜たいです\n"),
                 ContentSeed("TEXT", "When you want to express that you want to do something like an action to perform, stick to this formula…\n"),
-                ContentSeed("EXAMPLE", "V-ます + たいです\n"),
+                ContentSeed("EXAMPLE", "V-ます + たいです"),
                 ContentSeed("TEXT", "For example,\n"),
                 ContentSeed("EXAMPLE", " のみます → のみたいです\n\n" +
-                        "私は ミルクが 飲みたいです \n(I want to drink milk) \n"),
+                        "私は ミルクが 飲みたいです \n(I want to drink milk) "),
                 ContentSeed("TEXT", "By using the particles が or 를 with 〜たいです, you can mark the object of the action with either が or を...\n"),
                 ContentSeed("EXAMPLE", "まんがが 読みたいです\n" +
-                        "(I want to reading the comic)\n"),
+                        "(I want to reading the comic)"),
                 ContentSeed("EXAMPLE", " 映画を 見たいです \n" +
-                        "(I want to watch movie)\n"),
+                        "(I want to watch movie)"),
 
                 ContentSeed("HEADER", "Conjugating Both Like い-Adjectives\n"),
                 ContentSeed("TEXT", "Both ほしい and 〜たい conjugate in the exact same way as an い-adjective. To express the affirmation, you should use…\n"),
                 ContentSeed("EXAMPLE", "~ほしいです\n" +
-                        "~たいです\n"),
+                        "~たいです"),
                 ContentSeed("TEXT", "But when it comes to past negatives, you should use ほしくないです/ほしくありません or 〜たくないです/〜たくありません..\n"),
                 ContentSeed("EXAMPLE", "まんががほしくないです\n" +
-                        "(I don’t want to have the comic)\n"),
+                        "(I don’t want to have the comic)"),
                 ContentSeed("EXAMPLE", "まんがが 読みたくありません\n" +
-                        "(I don’t want to read the comic)\n"),
+                        "(I don’t want to read the comic)"),
                 ContentSeed("TEXT", "When you want to describe something that already wanted, use the past affirmative like ほしかったです  and  〜たかったです...\n"),
                 ContentSeed("EXAMPLE", "まんががほしかったです\n" +
-                        "(I always want to have the comic)\n"),
+                        "(I always want to have the comic)"),
                 ContentSeed("EXAMPLE", "まんがが 読みたかったです\n" +
-                        "(I always want to read the comic)\n"),
+                        "(I always want to read the comic)"),
                 ContentSeed("TEXT", "But when you want to describe something that you never wanted, normally to express regrets, use the past negative like ほしくなかったです/ほしくありませんでした and 〜たくなかったです/〜たくありませんでした...\n"),
                 ContentSeed("EXAMPLE", "まんががほしくありませんでした\n" +
-                        "(I never wanted to have the comic)\n"),
+                        "(I never wanted to have the comic)"),
                 ContentSeed("EXAMPLE", "まんがが 読みたくありませんでした\n" +
-                        "(I never wanted to read the comic)\n"),
+                        "(I never wanted to read the comic)"),
 
                 ContentSeed("HEADER", "4 Crucial Grammar & Politeness Rules\n"),
                 ContentSeed("TEXT", "Use these forms for your own wishes—do not use them to state another person's desire. \n"),
@@ -1190,29 +1190,29 @@ object CurriculumN5Data {
             contents = listOf(
                 ContentSeed("TEXT", "Imagine your friend invites you to play video games after school, and you want to turn them down nicely because you have a ton of homework tonight. If you just say:\n"),
                 ContentSeed("EXAMPLE", "❌ 宿題があります。遊べません。\n" +
-                        "(I have homework. I can't play.)\n"),
+                        "(I have homework. I can't play.)"),
                 ContentSeed("TEXT", "It sounds like two choppy, disconnected robot sentences. To glue your reason directly to your result, you use the magic \"because\" glue: \n"),
-                ContentSeed("EXAMPLE", "～から\n"),
+                ContentSeed("EXAMPLE", "～から"),
 
                 ContentSeed("HEADER", "The Magic Formula\n"),
                 ContentSeed("EXAMPLE", "[Reason] + から、[Result]"),
                 ContentSeed("TEXT", "So if you want to tell your friend the exact reason, you may say…\n"),
                 ContentSeed("EXAMPLE", "宿題がありますから、遊べません。\n" +
-                        "(Because there is an exam, I’m going to study tonight.)\n"),
+                        "(Because there is an exam, I’m going to study tonight.)"),
                 ContentSeed("TEXT", "This is the most easiest way to express reason in N5, you can also use it in different situation…\n"),
                 ContentSeed("EXAMPLE", "試験がありますから、今晩は勉強します。\n" +
-                        "(Because there is an exam, I’m going to study tonight.) \n"),
+                        "(Because there is an exam, I’m going to study tonight.) "),
                 ContentSeed("EXAMPLE", "明日は休みですから、早く起きません。\n" +
-                        "(Because tomorrow is a holiday, I’m not waking up early.) \n"),
+                        "(Because tomorrow is a holiday, I’m not waking up early.) "),
                 ContentSeed("TEXT", "But what is the actual meaning of から?\n"),
 
                 ContentSeed("HEADER", "What is から?\n"),
                 ContentSeed("TEXT", "If you watched Japanese anime or drama, or overheard their conversation, you might’ve heard…\n"),
                 ContentSeed("EXAMPLE", "駅から帰ります\n" +
-                        "(going home from the station)\n"),
+                        "(going home from the station)"),
                 ContentSeed("TEXT", "The sentence using から to tell where’d the speaker going home from, but not expressing the reason. Because から literally means “from” or you can actually understand it as “since”...\n"),
                 ContentSeed("EXAMPLE", "休みですから、学校へいきません。\n" +
-                        "(Since it is holiday, I’m not going to school.)\n")
+                        "(Since it is holiday, I’m not going to school.)")
             )
         ),
         TopicSeed(
@@ -1228,36 +1228,36 @@ object CurriculumN5Data {
             topicId = 37, themeId = 2, levId = 1, title = "But/However", orderIndex = 37, hasDailyWords = false,
             contents = listOf(
                 ContentSeed("TEXT", "Imagine your friend bakes you a giant, gorgeous chocolate cake. You take a bite and it tastes amazing, so you want to say…\n"),
-                ContentSeed("EXAMPLE", " \"It's super delicious! However, I'm on a diet...\"\n"),
+                ContentSeed("EXAMPLE", " \"It's super delicious! However, I'm on a diet...\""),
                 ContentSeed("TEXT", "Think of でも at the very beginning of a sentence like a traffic U-turn sign! You say one thing, stop with a period (。), and then start your next sentence with でも to flip the direction!\n"),
-                ContentSeed("EXAMPLE", "[Your statement]。 でも、[Opposite / Surprising statement]\n"),
+                ContentSeed("EXAMPLE", "[Your statement]。 でも、[Opposite / Surprising statement]"),
                 ContentSeed("TEXT", "So for example, you want to reply to your friend…\n"),
                 ContentSeed("EXAMPLE", "すごく美味しい！でも、ダイエット中なんだよね……\n" +
-                        " (It's super delicious! However, I'm on a diet…)\n"),
+                        " (It's super delicious! However, I'm on a diet…)"),
                 ContentSeed("TEXT", "Easy right? Let’s take a look at the other examples…\n"),
                 ContentSeed("EXAMPLE", "今日は雨が降っています。でも、買い物に行きます。\n" +
-                        "(It's raining today. But, I'm going shopping.)\n"),
+                        "(It's raining today. But, I'm going shopping.)"),
 
                 ContentSeed("HEADER", "There Are Others\n"),
                 ContentSeed("TEXT", "Since you learned ~でも to connect the opposite statement, there are more ways to express “however/but” to make your tone more casual or formal…"),
 
                 ContentSeed("HEADER", "～けど"),
                 ContentSeed("TEXT", "Casual & friendly and used in everyday speech with friends or family. Attached directly to the end of the first clause to connect two halves into one sentence…\n"),
-                ContentSeed("EXAMPLE", "[Your statement]けど、[Opposite / Surprising statement]\n"),
+                ContentSeed("EXAMPLE", "[Your statement]けど、[Opposite / Surprising statement]"),
                 ContentSeed("TEXT", "For example…\n"),
                 ContentSeed("EXAMPLE", "このケーキは高いけど、とてもおいしいです。\n" +
                         " (This cake is expensive, but it's very delicious.)"),
 
                 ContentSeed("HEADER", "だが & しかし"),
                 ContentSeed("TEXT", "Formal, serious or dramatic, normally used in novels, essays, news articles, and speeches, rarely used in casual conversation…\n"),
-                ContentSeed("EXAMPLE", "[Your statement]。 だが/しかし、[Opposite / Surprising statement]\n"),
+                ContentSeed("EXAMPLE", "[Your statement]。 だが/しかし、[Opposite / Surprising statement]"),
                 ContentSeed("TEXT", "For example…\n"),
                 ContentSeed("EXAMPLE", "テストは難しかった。だが、合格した。 \n" +
                         "(The test was difficult. However, I passed.) "),
 
                 ContentSeed("HEADER", "～が"),
                 ContentSeed("TEXT", "This is the polite standard used in polite conversation, presentations, and formal writing…\n"),
-                ContentSeed("EXAMPLE", "[Your statement]が、[Opposite / Surprising statement]\n"),
+                ContentSeed("EXAMPLE", "[Your statement]が、[Opposite / Surprising statement]"),
                 ContentSeed("TEXT", "For example…\n"),
                 ContentSeed("EXAMPLE", "ハノイは東京よりずっと小さいですが、たくさん湖があります。\n" +
                         " (Hanoi is much smaller than Tokyo, but there are many lakes.) ")
@@ -1277,51 +1277,51 @@ object CurriculumN5Data {
             contents = listOf(
                 ContentSeed("TEXT", "You must have heard of the word…\n"),
                 ContentSeed("EXAMPLE", "可愛い(かわいい)\n" +
-                        "Kawaii\n"),
+                        "Kawaii"),
                 ContentSeed("TEXT", "And yes, this is an adjective with the meaning of “cute” in Japanese. In Japanese, there are two common adjectives group:\n"),
                 ContentSeed("TEXT", "い-adjectives (い形容詞): End in い \n"),
                 ContentSeed("EXAMPLE", "たかい (High/expensive)\n" +
                         "よわい (Weak)\n" +
-                        "とおい (Far)\n"),
+                        "とおい (Far)"),
                 ContentSeed("TEXT", "な-adjectives (な形容詞): Do not end in い, but take な before a noun \n"),
                 ContentSeed("EXAMPLE", "きれい (pretty)\n" +
                         "げんき (energetic)\n" +
-                        "べんり (convinient)\n"),
+                        "べんり (convinient)"),
                 ContentSeed("TEXT", "Not—just—it—! In Japanese, the past tense concept also applied to adjectives. Like what was learned in your own languages, to express…\n"),
-                ContentSeed("EXAMPLE", "“the book was expensive”\n"),
+                ContentSeed("EXAMPLE", "“the book was expensive”"),
                 ContentSeed("TEXT", " the “expensive book” has become something in the past. To fully understand how to apply, there are certain rules…\n"),
 
                 ContentSeed("HEADER", "Present (affirmation): ~est\n"),
                 ContentSeed("TEXT", "Uses ~です\n"),
                 ContentSeed("EXAMPLE", "鈴木さんは しんせつです \n" +
-                        "(Mr. Suzuki is kind) \n"),
+                        "(Mr. Suzuki is kind) "),
                 ContentSeed("TEXT", "This also applied to い-adjectives…\n"),
                 ContentSeed("EXAMPLE", "富士山は きれいです \n" +
-                        "(Mt. Fuji is pretty) \n"),
+                        "(Mt. Fuji is pretty) "),
 
                 ContentSeed("HEADER", "Present (negative):"),
                 ContentSeed("TEXT", "Uses ~じゃないです  or  ~ではありません\n"),
                 ContentSeed("EXAMPLE", "私のまちは便利ではありません 。\n" +
-                        " (My town is inconvenient)\n"),
+                        " (My town is inconvenient)"),
                 ContentSeed("TEXT", "But when it comes to い-adjectives, you should use 〜くないです or / 〜くありません...\n"),
                 ContentSeed("EXAMPLE", "この くるま は大きくありません \n" +
-                        "(This car is not big) \n"),
+                        "(This car is not big) "),
 
                 ContentSeed("HEADER", "Past (affirmation):"),
                 ContentSeed("TEXT", "~でした  or ~だった\n"),
                 ContentSeed("EXAMPLE", "きのうの 晩は しずかでした\n" +
-                        "(Last night was quiet) \n"),
+                        "(Last night was quiet) "),
                 ContentSeed("TEXT", "But when it comes to い-adjectives, you should drop the い and replace with 〜かったです or 〜かった...\n"),
                 ContentSeed("EXAMPLE", "きのうは 楽しかったです \n" +
-                        "(Yesterday was fun) \n"),
+                        "(Yesterday was fun) "),
 
                 ContentSeed("HEADER", "Past (negative):"),
                 ContentSeed("TEXT", "~じゃなかったです or  ~じゃなかった\n"),
                 ContentSeed("EXAMPLE", "きのうの 晩は しずかじゃなかったです\n" +
-                        "(Last night was not quiet) \n"),
+                        "(Last night was not quiet) "),
                 ContentSeed("TEXT", "But when it comes to い-adjectives, you should drop the い and replace with〜くなかったです or 〜くなかった ...\n"),
                 ContentSeed("EXAMPLE", "高くなかったです \n" +
-                        "(It wasn't expensive) \n"),
+                        "(It wasn't expensive) "),
 
                 ContentSeed("HEADER", "Important Rule Reminder \n"),
                 ContentSeed("TEXT", "Never add だ after an い-adjective in plain form like 大きい, never say 大きいだ, and never add の before a noun, say 大きい かばん, never 大きいのかばん\n")
@@ -1344,31 +1344,31 @@ object CurriculumN5Data {
                 ContentSeed("HEADER", "Approximately — くらい \n"),
                 ContentSeed("TEXT", "Attached right after a specific quantity, price, or length of time to show the number is an estimate rather than exact.\n"),
                 ContentSeed("EXAMPLE", "りんごを ごこ くらい 買いました \n" +
-                        "(I bought about 5 apples) \n"),
+                        "(I bought about 5 apples) "),
                 ContentSeed("EXAMPLE", "毎日 2時間 ぐらい 勉強します \n" +
-                        "(I study for about 2 hours every day) \n"),
+                        "(I study for about 2 hours every day) "),
 
                 ContentSeed("HEADER", "Roughly — だいたい \n"),
                 ContentSeed("TEXT", "Acts as an adverb placed before what you are describing to show an overall approximation or majority, without needing a specific counter. It can also be paired with くらい for an extra-rough number estimate.\n"),
                 ContentSeed("EXAMPLE", "しゅくだい は だいたい おわりました \n" +
-                        "(My homework is mostly finished) \n"),
+                        "(My homework is mostly finished) "),
                 ContentSeed("EXAMPLE", "全部で だいたい 3,000円ぐらいです \n" +
-                        "(In total, it is roughly about 3,000 yen)\n"),
+                        "(In total, it is roughly about 3,000 yen)"),
 
                 ContentSeed("HEADER", "Not Very — あまり \n"),
                 ContentSeed("TEXT", "Acts as a negative-polarity adverb placed before an adjective or verb, never means \"approximately\" but it always softens a negative statement.\n"),
                 ContentSeed("EXAMPLE", "この へや は あまり ひろくないです \n" +
-                        "(This room is not very spacious) \n"),
+                        "(This room is not very spacious) "),
                 ContentSeed("EXAMPLE", "きのうは あまり 寝ませんでした \n" +
-                        "(Yesterday, I did not sleep very much) \n"),
+                        "(Yesterday, I did not sleep very much) "),
 
                 ContentSeed("HEADER", "How to use it?\n"),
                 ContentSeed("TEXT", "Ask yourself, do you have a specific number or time span (30分, 5枚, 1,000円)? \n"),
-                ContentSeed("EXAMPLE", "Put くらい ight after it.\n"),
+                ContentSeed("EXAMPLE", "Put くらい ight after it."),
                 ContentSeed("TEXT", "Or are you saying something is \"mostly done\" or \"roughly understood\"? \n"),
-                ContentSeed("EXAMPLE", "Put だいたい before the verb/phrase.\n"),
+                ContentSeed("EXAMPLE", "Put だいたい before the verb/phrase."),
                 ContentSeed("TEXT", "Or is the sentence negative (〜ません / 〜ない) and you mean \"not very / not much\"? \n"),
-                ContentSeed("EXAMPLE", "Put あまり before the verb or adjective. \n")
+                ContentSeed("EXAMPLE", "Put あまり before the verb or adjective. ")
             )
         ),
         TopicSeed(
@@ -1376,52 +1376,52 @@ object CurriculumN5Data {
             contents = listOf(
                 ContentSeed("TEXT", "Throughout the lessons, I believe you noticed the words like…\n"),
                 ContentSeed("EXAMPLE", "行く\n" +
-                        "行って\n"),
+                        "行って"),
                 ContentSeed("TEXT", "And yes, it is one of the complicated topics in Japanese. In Japanese, the て-form (て形) is the essential connector used to link multiple actions together in chronological order…\n"),
                 ContentSeed("EXAMPLE", "ご飯を食べて、水を飲んで、学校に行きます\n" +
-                        "(I eat a meal, drink water, and go to school)\n"),
+                        "(I eat a meal, drink water, and go to school)"),
 
                 ContentSeed("HEADER", "て形"),
                 ContentSeed("TEXT", "But don’t worry, there are certain rules for verbs, you have to notice the certain ending of the word, for example…\n"),
                 ContentSeed("TEXT", "う, つ, る → って \n"),
                 ContentSeed("EXAMPLE", "買う → 買って (buy)\n" +
                         "待つ → 待って (wait)\n" +
-                        "帰り → 帰って (return home)\n"),
+                        "帰り → 帰って (return home)"),
 
                 ContentSeed("TEXT", " む, ぶ, ぬ→ んで:\n"),
                 ContentSeed("EXAMPLE", "飲む → 飲んで (drink)\n" +
                         "遊ぶ → 遊んで (play)\n" +
-                        "死ぬ → 死んで (die)\n"),
+                        "死ぬ → 死んで (die)"),
 
                 ContentSeed("TEXT", "く → いて: \n"),
                 ContentSeed("EXAMPLE", "書く → 書いて (write)\n" +
                         "聞く → 聞いて (listen / ask)\n" +
-                        "行く → 行って (go)\n"),
+                        "行く → 行って (go)"),
 
                 ContentSeed("TEXT", "ぐ → いde:\n"),
                 ContentSeed("EXAMPLE", "急ぐ → 急いで (hurry)\n" +
-                        "脱ぐ → 脱いで (take off)\n"),
+                        "脱ぐ → 脱いで (take off)"),
 
                 ContentSeed("TEXT", "す → して:"),
                 ContentSeed("EXAMPLE", "話す → 話して (speak)\n" +
-                        "消す → 消して (turn off)\n"),
+                        "消す → 消して (turn off)"),
 
                 ContentSeed("TEXT", "Even though る will be changed to って, there are some verbs that will simply connect with て, for example…\n"),
-                ContentSeed("EXAMPLE", "食べる → 食べて (eat)\n"),
-                ContentSeed("EXAMPLE", "寝る → 寝て (sleep)\n"),
-                ContentSeed("EXAMPLE", "起きる → 起きて (wake up)\n"),
-                ContentSeed("EXAMPLE", "見る → 見て (see / watch)\n"),
-                ContentSeed("EXAMPLE", "借りる → 借りて (borrow)\n"),
+                ContentSeed("EXAMPLE", "食べる → 食べて (eat)"),
+                ContentSeed("EXAMPLE", "寝る → 寝て (sleep)"),
+                ContentSeed("EXAMPLE", "起きる → 起きて (wake up)"),
+                ContentSeed("EXAMPLE", "見る → 見て (see / watch)"),
+                ContentSeed("EXAMPLE", "借りる → 借りて (borrow)"),
 
                 ContentSeed("TEXT", "But of course, there are certain exceptions like…\n"),
-                ContentSeed("EXAMPLE", "来る（くる） → 来て（きて） (come)\n"),
-                ContentSeed("EXAMPLE", "する → して (do) / 勉強する → 勉強して (study)\n"),
+                ContentSeed("EXAMPLE", "来る（くる） → 来て（きて） (come)"),
+                ContentSeed("EXAMPLE", "する → して (do) / 勉強する → 勉強して (study)"),
 
                 ContentSeed("HEADER", "Connecting Sequential Actions \n"),
                 ContentSeed("TEXT", "Once you know the て-form of the verb, you may simply connect the action, for example…\n"),
-                ContentSeed("EXAMPLE", "ご飯を 食べて、水を 飲んで、学校に 行って、本を読みます \n (I eat a meal, drink water, go to school and read the book) \n"),
+                ContentSeed("EXAMPLE", "ご飯を 食べて、水を 飲んで、学校に 行って、本を読みます \n (I eat a meal, drink water, go to school and read the book) "),
                 ContentSeed("TEXT", "The actions must happen in the exact order listed, you cannot reverse the order without changing the meaning. Never put past tense on the earlier verbs, never say…\n"),
-                ContentSeed("EXAMPLE", "食べましたて、行きました...\n"),
+                ContentSeed("EXAMPLE", "食べましたて、行きました..."),
                 ContentSeed("TEXT", "The final verb sets the tense for every て-form verb before it. \n")
             )
         ),
@@ -1433,86 +1433,86 @@ object CurriculumN5Data {
                 ContentSeed("HEADER", "か — Question & Confirmation \n"),
                 ContentSeed("TEXT", "Attaches to the end of a polite sentence (〜ですか / 〜ますか) to mark a question, confirmation, or choice. For example…\n"),
                 ContentSeed("EXAMPLE", "お名前は 何ですか?\n" +
-                        "(What is your name?) \n"),
+                        "(What is your name?) "),
                 ContentSeed("EXAMPLE", "スミスさんですか?\n" +
-                        "(You're Mr. Smith?) \n"),
+                        "(You're Mr. Smith?) "),
 
                 ContentSeed("HEADER", "ね — Seeking Agreement or Empathy\n"),
                 ContentSeed("TEXT", "Used when the speaker assumes the listener shares the same feeling or already knows the information, inviting agreement. It gives a context of asking the listener \"Right? / Isn't it?\" to agree to the speaker's statement. \n"),
                 ContentSeed("EXAMPLE", "今日は 暑いですね \n" +
-                        "(It's hot today, isn't it?) \n"),
+                        "(It's hot today, isn't it?) "),
                 ContentSeed("EXAMPLE", "そうですね\n" +
-                        "(That's right….) \n"),
+                        "(That's right….) "),
 
                 ContentSeed("HEADER", "よ — Giving New Information, Advice, or Emphasis \n"),
                 ContentSeed("TEXT", "Used when the speaker knows something the listener does not know, or wants to gently urge, warn, or reassure the listener. It gives a context of expressing to the listener \"You know / I'm telling you\" to inform certain criteria…\n"),
                 ContentSeed("EXAMPLE", "ねこは 木の 上に いますよ \n" +
-                        "(The cat is up in the tree, you know!) \n"),
+                        "(The cat is up in the tree, you know!) "),
                 ContentSeed("EXAMPLE", "とても 親切な 人でしたよ \n" +
-                        "(She was a very kind person, I tell you!) \n"),
+                        "(She was a very kind person, I tell you!) "),
 
                 ContentSeed("HEADER", "よね — Checking / Confirming Something You Think Is True \n"),
                 ContentSeed("TEXT", "Combines よ (speaker's belief) + ね (seeking confirmation). Used when you are fairly sure about a fact or memory, and want the listener to double-check or confirm it with you. It gives a context of expressing to the listener \"Right? / Don't you think?\" on confirming certain feelings and events…\n"),
                 ContentSeed("EXAMPLE", "あしたは 休みですよね\n" +
-                        " (Tomorrow is a holiday, right?) \n"),
+                        " (Tomorrow is a holiday, right?) "),
                 ContentSeed("EXAMPLE", "田中さんは もう 帰りましたよね \n" +
-                        "(Mr. Tanaka already went home, right?) \n")
+                        "(Mr. Tanaka already went home, right?) ")
             )
         ),
         TopicSeed(
             topicId = 44, themeId = 2, levId = 1, title = "Basic Communication", orderIndex = 44, hasDailyWords = true,
             contents = listOf(
                 ContentSeed("TEXT", "When you go to Japan for an interview, you are asked to briefly introduce yourself. You probably asked…\n"),
-                ContentSeed("EXAMPLE", "“What do I do?”\n"),
+                ContentSeed("EXAMPLE", "“What do I do?”"),
                 ContentSeed("TEXT", "It’s very common to have such a problem as a language beginner, but all you need to do is calm down and start building sentences in your head…\n"),
 
                 ContentSeed("HEADER", "Opening & Closing Greetings\n"),
                 ContentSeed("TEXT", "Every Japanese self-introduction opens with a polite greeting and closes with a phrase asking for the listener's goodwill. To start a polite opening, usually Japanese people start with these phrases…\n"),
-                ContentSeed("EXAMPLE", "こんにちは \"Nice to meet you.\" \n"),
-                ContentSeed("EXAMPLE", "はじめまして \"It’s my first time seeing you\" \n"),
-                ContentSeed("EXAMPLE", "どうぞ よろしく おねがいします \"Pleased to meet you / Please treat me well.\" \n"),
+                ContentSeed("EXAMPLE", "こんにちは \"Nice to meet you.\" "),
+                ContentSeed("EXAMPLE", "はじめまして \"It’s my first time seeing you\" "),
+                ContentSeed("EXAMPLE", "どうぞ よろしく おねがいします \"Pleased to meet you / Please treat me well.\" "),
 
                 ContentSeed("HEADER", "Name, Nationality & Occupation\n"),
                 ContentSeed("TEXT", "Use the core pattern Topic + は + Noun + です to state your name, country, and job or school. This is where you apply what we’ve learned…\n"),
                 ContentSeed("EXAMPLE", "私は [full name]\n" +
-                        "(I am [full name])\n"),
+                        "(I am [full name])"),
                 ContentSeed("EXAMPLE", "[full name] といいます\n" +
-                        "(I am called [full name])\n"),
+                        "(I am called [full name])"),
                 ContentSeed("TEXT", "If you want to mention your nationality, you may just simply say, for example…\n"),
                 ContentSeed("EXAMPLE", "マレーシア人です  \n" +
-                        "(I am Malaysian.)\n"),
+                        "(I am Malaysian.)"),
                 ContentSeed("EXAMPLE", "日本人です  \n" +
-                        "(I am Japanese.)\n"),
+                        "(I am Japanese.)"),
                 ContentSeed("TEXT", "Or if you want to mention your occupation or role, you may say…\n"),
                 ContentSeed("EXAMPLE", "今は学生です。 \n" +
-                        "(I am currently a student.)\n"),
+                        "(I am currently a student.)"),
                 ContentSeed("EXAMPLE", "トヨタの会社員です。\n" +
-                        "(I am a company employee of Toyota.)\n"),
+                        "(I am a company employee of Toyota.)"),
 
                 ContentSeed("HEADER", "Talking About Hobbies & Interests\n"),
                 ContentSeed("TEXT", "To share what you like or what your hobby is, combine が with 好きです (like) or use 趣味（しゅみ） (hobby).\n"),
                 ContentSeed("TEXT", "Using Noun + が 好きです: \n"),
                 ContentSeed("EXAMPLE", "私は音楽が 好きです。 \n" +
-                        "\"I like music.\" \n"),
+                        "\"I like music.\" "),
                 ContentSeed("TEXT", "Using 趣味は Noun です: \n"),
                 ContentSeed("EXAMPLE", "趣味はりょこうです。\n" +
-                        "(My hobby is traveling.)\n"),
+                        "(My hobby is traveling.)"),
                 ContentSeed("TEXT", "Using 趣味は V-辞書形 + ことです: \n"),
                 ContentSeed("EXAMPLE", "趣味は 料理を 作る ことです。 \n" +
-                        "(My hobby is cooking.)\n"),
+                        "(My hobby is cooking.) "),
 
                 ContentSeed("HEADER", "Other Common Speaking Habits\n"),
                 ContentSeed("TEXT", "If you watched Japanese drama or anime, definitely you heard the terms like おはようございます or おつかれさまでした, these terms are polite and commonly used daily in Japan. \n"),
                 ContentSeed("TEXT", "おはようございます:\n"),
-                ContentSeed("EXAMPLE", "It literally means “it is early”, but it is normally used as “good morning” \n"),
+                ContentSeed("EXAMPLE", "It literally means “it is early”, but it is normally used as “good morning” "),
                 ContentSeed("TEXT", "おつかれさまでした:\n"),
-                ContentSeed("EXAMPLE", "The literal meaning could be translated to \"You have become honorable fatigue.\", so when you’re appreciating someone’s effort, you may say it which sounds like \"Thank you for your hard work,\" or \"You must be tired.\"\n"),
+                ContentSeed("EXAMPLE", "The literal meaning could be translated to \"You have become honorable fatigue.\", so when you’re appreciating someone’s effort, you may say it which sounds like \"Thank you for your hard work,\" or \"You must be tired.\""),
                 ContentSeed("TEXT", "こんばんわ:\n"),
-                ContentSeed("EXAMPLE", "This is a quite commonly used term, which literally means \"Tonight, as for...\" or \"As for this evening...\", but of course it is being used to sound like saying “good evening”\n"),
+                ContentSeed("EXAMPLE", "This is a quite commonly used term, which literally means \"Tonight, as for...\" or \"As for this evening...\", but of course it is being used to sound like saying “good evening”"),
                 ContentSeed("TEXT", "はい:\n"),
-                ContentSeed("EXAMPLE", "This is the standard, polite word for \"yes.\" in Japanese, but of course it is used to show agreement and affirmation towards the speaker.\n"),
+                ContentSeed("EXAMPLE", "This is the standard, polite word for \"yes.\" in Japanese, but of course it is used to show agreement and affirmation towards the speaker."),
                 ContentSeed("TEXT", "もしもし:\n"),
-                ContentSeed("EXAMPLE", "This is the standard Japanese phrase used to say \"hello\" when answering or speaking on the telephone.\n"),
+                ContentSeed("EXAMPLE", "This is the standard Japanese phrase used to say \"hello\" when answering or speaking on the telephone."),
 
                 ContentSeed("TEXT", "Of course there are more, we will explore the rest of them in the upcoming topics.\n")
             )
@@ -1521,24 +1521,24 @@ object CurriculumN5Data {
             topicId = 45, themeId = 2, levId = 1, title = "Places & Directions", orderIndex = 45, hasDailyWords = true,
             contents = listOf(
                 ContentSeed("TEXT", "You might ask yourself, “I’ve learned this much grammar, but how do I apply them when I speak?” or “Could I understand what the native speaker says during the communication?”, the answer is…\n"),
-                ContentSeed("EXAMPLE", "“Not without practice”. \n"),
+                ContentSeed("EXAMPLE", "“Not without practice”."),
                 ContentSeed("TEXT", "In real life, to talk about places, directions, and transportation you shall combine the exact particles, existence verbs, adjectives, and て-form connectors you have already mastered into four practical conversation blocks. Let’s give you a situation…\n"),
 
                 ContentSeed("HEADER", "Asking Where a Place Is & Describing Its Location\n"),
                 ContentSeed("TEXT", "If you’re going to the station and you have no idea where it is. You want to ask to a gentleman next to you, where (どこ) is the station (駅) that is near (近い) you…\n"),
                 ContentSeed("EXAMPLE", "すみません、近くの駅は どこですか。 \n" +
-                        "(Excuse me, where is the post office?) \n"),
+                        "(Excuse me, where is the post office?) "),
                 ContentSeed("TEXT", "The gentleman was happy that someone could speak in his language, so he replied…\n"),
                 ContentSeed("EXAMPLE", "駅の前にあります。 \n" +
-                        "(The post office is in front of the station.) \n"),
+                        "(The post office is in front of the station.) "),
 
                 ContentSeed("HEADER", "Going Places & Transportation \n"),
                 ContentSeed("TEXT", "After knowing the location of the station, you thanked the gentlemen and arrived at the station. But when you were aboard, you heard the driver ask…\n"),
                 ContentSeed("EXAMPLE", "どこに行きますか？\n" +
-                        "(Where would you like to go?)\n"),
+                        "(Where would you like to go?)"),
                 ContentSeed("TEXT", "At this point, you are going to school (学校), which you are heading to the location (に/へ), so you say…\n"),
                 ContentSeed("EXAMPLE", "学校に行きます\n" +
-                        "(I’m going to school)\n"),
+                        "(I’m going to school)"),
                 ContentSeed("TEXT", "Once the driver understands your drop down location, he starts driving the bus and you find yourself a seat, enjoying the view. Congratulations, you’re now heading to the school by Japanese communication. \n"),
 
                 ContentSeed("HEADER", "Describe What’ve You Done\n"),
@@ -1548,48 +1548,65 @@ object CurriculumN5Data {
                         "“I had my breakfast (あさごはん)”\n" +
                         "“I talked (はなす) to a person.\"\n" +
                         "“I walked (あるく) to the station (えき)”\n" +
-                        "“I arrived (つく) at school by bus (バス)”\n"),
+                        "“I arrived (つく) at school by bus (バス)”"),
                 ContentSeed("TEXT", "But then you realized, you can’t separate the series of actions into awkward sentences, you say…\n"),
                 ContentSeed("EXAMPLE", "私 は ろく じ に おきて、\n" +
                         "は を みがいて、あさごはん を たべて、\n" +
                         "ひと と はなして、えき に あるいて、\n" +
-                        "バス で 学校 に つきました\n"),
+                        "バス で 学校 に つきました"),
                 ContentSeed("TEXT", "Then, the class applauded and you sat back down. Congratulations, you just used the word and grammar you learned to make the teacher understand what’ve completed this morning.\n"),
 
                 ContentSeed("HEADER", "Describing a Town or Place (Adjectives & Desire)\n"),
                 ContentSeed("TEXT", "But then, during the lunch hour, your classmate asked about your town you’re living in (住んでいる)…\n"),
                 ContentSeed("EXAMPLE", "あなたが住んでいる町はどうですか？\n" +
-                        "(How’s the town you’re living in look like?)\n"),
+                        "(How’s the town you’re living in look like?)"),
                 ContentSeed("TEXT", "From here, you start to think about the town (町). It was pretty (綺麗な) temples (寺) and it is not really convenient (便利ではありません) so you say…\n"),
                 ContentSeed("EXAMPLE", "私の町は綺麗な寺たくさんありますよ、しかしあまり便利ではありません\n" +
-                        "(My town have a lot of pretty temples, however it is not very convenient)\n"),
-                ContentSeed("TEXT", "Congratulations, you made friends at lunch hour through the basic Japanese you learned.  There are other situations that you should practice, but giving you all of the situations isn’t the best solution. \n"),
+                        "(My town have a lot of pretty temples, however it is not very convenient)"),
+                ContentSeed("TEXT", "Congratulations, you made friends at lunch hour through the basic Japanese you learned.  There are other situations that you should practice, but giving you all of the situations isn’t the best solution. \n")
             )
         ),
         TopicSeed(
             topicId = 46, themeId = 2, levId = 1, title = "Final Examination", orderIndex = 46, hasDailyWords = false,
             contents = listOf(
                 ContentSeed("TEXT", "We’ve been through all the basic topics that you should know in JLPT N5, which include:\n"),
-                ContentSeed("EXAMPLE", "五十音\n" +
+                ContentSeed("EXAMPLE",
+                    "Japanese Writing System\n" +
+                        "Dakuon & Sokuon\n" +
+                        "五十音" +
                         "Yōon (拗音) \n" +
                         "Basic Pronunciation \n" +
-                        "Counting, Dates, Time\n" +
+                        "Basic Sentence Structure \n" +
+                        "Counting\n" +
+                        "Dates\n" +
+                        "Time\n" +
                         "Demonstratives & Directives \n" +
                         "は vs が\n" +
-                        "을\n" +
+                        "を\n" +
                         "に vs で vs へ\n" +
                         "と\n" +
+                        "Additional Particles \n" +
+                        "Possession & Relationships \n" +
+                        "Question Words \n" +
                         "Action Forms \n" +
+                        "Ongoing Actions & States \n" +
+                        "Frequency & Degree \n" +
                         "Negation Form\n" +
                         "Past Tense\n" +
                         "Existence\n" +
                         "Desire\n" +
+                        "Express Reason\n" +
+                        "Time Expressions & Duration\n" +
+                        "But/However\n" +
+                        "Sequence & Order \n" +
                         "Adjectives & Description \n" +
+                        "Become\n" +
                         "Approximation\n" +
                         "Connecting Actions\n" +
                         "Tone Expression I\n" +
                         "Basic Communication\n" +
-                        "Places & Directions\n"),
+                        "Places & Directions\n"
+                ),
                 ContentSeed("TEXT", "And now, you will be tested by the final examination to prove that you’ve mastered everything we’ve been through. Good luck and all the best to you!\n")
             )
         )

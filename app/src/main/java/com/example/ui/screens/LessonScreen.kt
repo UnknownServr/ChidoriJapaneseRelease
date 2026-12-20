@@ -14,6 +14,7 @@ import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
+import androidx.compose.foundation.layout.heightIn
 import androidx.compose.ui.res.painterResource
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
@@ -63,6 +64,7 @@ import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import com.example.data.local.TopicContentEntity
 import com.example.data.local.WordBankEntity
+import com.example.ui.components.FormattedMarkdownText
 import com.example.ui.components.AiSwirlBadge
 import com.example.ui.components.ChidoriBackButton
 import com.example.ui.components.ChidoriFloatingAskInput
@@ -271,13 +273,17 @@ fun LessonScreen(
                                 )
                             }
                         } else {
-                            Text(
-                                text = state.inlineAiResponse.orEmpty(),
-                                color = Color.White,
-                                fontFamily = ChidoriRoundedFont,
-                                fontSize = 15.sp,
-                                lineHeight = 23.sp
-                            )
+                            Box(
+                                modifier = Modifier
+                                    .fillMaxWidth()
+                                    .heightIn(max = 280.dp)
+                                    .verticalScroll(rememberScrollState())
+                            ) {
+                                FormattedMarkdownText(
+                                    text = state.inlineAiResponse.orEmpty(),
+                                    color = Color.White
+                                )
+                            }
                         }
                     }
                 }

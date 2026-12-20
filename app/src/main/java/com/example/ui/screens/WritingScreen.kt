@@ -92,7 +92,6 @@ fun WritingScreen(
 
                 Spacer(modifier = Modifier.height(16.dp))
 
-                // Topic & Text Input Card (Grey box with darker grey outline)
                 Surface(
                     modifier = Modifier
                         .fillMaxWidth()
@@ -116,9 +115,7 @@ fun WritingScreen(
                                 fontFamily = ChidoriHandFont,
                                 fontSize = 22.sp,
                                 fontWeight = FontWeight.Bold,
-                                modifier = Modifier
-                                    .weight(1f)
-                                    .padding(vertical = 4.dp),
+                                modifier = Modifier.weight(1f).padding(vertical = 4.dp),
                                 textAlign = TextAlign.Center
                             )
                             IconButton(
@@ -216,7 +213,6 @@ fun WritingScreen(
 
                     Spacer(modifier = Modifier.height(8.dp))
 
-                    // AI Response Card (Grey box with darker grey outline matching top card)
                     Surface(
                         modifier = Modifier
                             .fillMaxWidth()

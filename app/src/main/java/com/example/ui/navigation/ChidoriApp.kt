@@ -33,6 +33,7 @@ import com.example.ui.screens.QuizQuestionScreen
 import com.example.ui.screens.QuizResultScreen
 import com.example.ui.screens.ReadingScreen
 import com.example.ui.screens.SignupBirthdayScreen
+import com.example.ui.screens.WordBankQuizScreen
 import com.example.ui.screens.SignupEducationScreen
 import com.example.ui.screens.SignupUsernameScreen
 import com.example.ui.screens.SplashScreen
@@ -65,6 +66,7 @@ fun ChidoriApp(viewModel: ChidoriViewModel) {
     val readingState by viewModel.readingState.collectAsStateWithLifecycle()
     val selectedWord by viewModel.selectedWord.collectAsStateWithLifecycle()
     val analytics by viewModel.analytics.collectAsStateWithLifecycle()
+    val wordBankQuizState by viewModel.wordBankQuizState.collectAsStateWithLifecycle()
 
     val navBackStackEntry by navController.currentBackStackEntryAsState()
     val currentRoute = navBackStackEntry?.destination?.route.orEmpty()
@@ -281,6 +283,23 @@ fun ChidoriApp(viewModel: ChidoriViewModel) {
                             onSelectWord = { wordId ->
                                 viewModel.selectWord(wordId)
                                 navController.navigate("word_detail/$wordId")
+                            },
+                            onTestMe = { navController.navigate("word_bank_quiz") }
+                        )
+                    }
+
+                    composable("word_bank_quiz") {
+                        WordBankQuizScreen(
+                            state = wordBankQuizState,
+                            onMenuClick = { scope.launch { drawerState.open() } },
+                            onStartQuiz = viewModel::startWordBankQuiz,
+                            onSelectOption = viewModel::selectWordBankOption,
+                            onNextQuestion = viewModel::nextWordBankQuestion,
+                            onPreviousQuestion = viewModel::previousWordBankQuestion,
+                            onSubmitQuiz = viewModel::submitWordBankQuiz,
+                            onResetQuiz = {
+                                viewModel.resetWordBankQuiz()
+                                navController.popBackStack()
                             }
                         )
                     }

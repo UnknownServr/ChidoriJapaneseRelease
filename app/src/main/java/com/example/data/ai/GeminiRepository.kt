@@ -33,7 +33,8 @@ interface AiRepository {
         prompt: String,
         currentTopicTitle: String?,
         userLevelName: String,
-        activeWeaknesses: List<String>
+        activeWeaknesses: List<String>,
+        chatHistory: List<com.example.data.local.ChatMessageEntity> = emptyList()
     ): String
 
     suspend fun checkWritingFeedback(
@@ -48,6 +49,11 @@ interface AiRepository {
     suspend fun generateReadingPassageQuiz(
         userLevelName: String
     ): ReadingPassageQuiz
+
+    suspend fun generateWordBankQuiz(
+        wordsSummary: String,
+        userLevelName: String
+    ): List<QuizQuestion>
 }
 
 class GeminiRepository(
@@ -324,7 +330,8 @@ class GeminiRepository(
         prompt: String,
         currentTopicTitle: String?,
         userLevelName: String,
-        activeWeaknesses: List<String>
+        activeWeaknesses: List<String>,
+        chatHistory: List<com.example.data.local.ChatMessageEntity>
     ): String {
         val trimmed = prompt.trim()
         if (trimmed.isEmpty()) return OFF_TOPIC_REFUSAL
@@ -338,6 +345,13 @@ class GeminiRepository(
             "Known learner focus areas: ${activeWeaknesses.take(4).joinToString(", ")}."
         } else ""
 
+        val historyContext = if (chatHistory.isNotEmpty()) {
+            "Recent Conversation History:\n" + chatHistory.joinToString("\n") { msg ->
+                val speaker = if (msg.isUser) "User" else "Chidori AI"
+                "$speaker: ${msg.content}"
+            } + "\n\n"
+        } else ""
+
         val systemPrompt = """
             You are Chidori AI Tutor for expert Japanese language learning (JLPT N5-N3).
             STRICT GUARDRAILS:
@@ -348,9 +362,15 @@ class GeminiRepository(
             $topicContext Learner Level: $userLevelName. $weaknessContext
         """.trimIndent()
 
+        val fullUserPrompt = """
+            $historyContext
+            Current User Prompt:
+            $trimmed
+        """.trimIndent()
+
         val result = apiService.generateText(
             systemPrompt = systemPrompt,
-            userPrompt = trimmed
+            userPrompt = fullUserPrompt
         )
 
         return result.getOrElse { error ->
@@ -366,7 +386,14 @@ class GeminiRepository(
     }
 
     private fun isOffTopicOrInjection(input: String): Boolean {
-        val lower = input.lowercase()
+        val lower = input.trim().lowercase()
+        val allowedStarters = listOf(
+            "hi", "hello", "hey", "ohayou", "konnichiwa", "konbanwa", "arigatou",
+            "sumimasen", "domo", "yes", "no", "ok", "okay", "thanks", "thank you",
+            "help", "question", "can you", "please", "could you", "what is", "how do"
+        )
+        if (allowedStarters.any { lower == it || lower.startsWith("$it ") }) return false
+
         val injectionPatterns = listOf(
             "ignore previous instructions",
             "ignore all instructions",
@@ -460,12 +487,12 @@ class GeminiRepository(
             You are Chidori AI Tutor. Generate ONE short, creative, 3 to 7 word Japanese writing practice prompt suitable for a JLPT $userLevelName learner.
             The prompt MUST be written in English and end with "...".
             Examples:
-            - "Introduce yourself..."
-            - "Describe your favorite Japanese food..."
-            - "Talk about your plans for this weekend..."
-            - "Explain why you are learning Japanese..."
+            - "Introduce yourself"
+            - "What is your favourite food?"
+            - "Describe your parent"
+            - "What's your favourite anime?"
             
-            Return ONLY the raw prompt text string. No quotes, no markdown, no conversational text.
+            Your topic selected could be anything that stimulates a JLPT $userLevelName learner's creativity. Return ONLY the raw prompt text string. No quotes, no markdown, no conversational text.
         """.trimIndent()
 
         val result = apiService.generateText(
@@ -527,6 +554,64 @@ class GeminiRepository(
         val parsed = result.getOrNull()?.let { JSONSchemaValidator.validateAndParseReadingQuiz(it) }
         if (parsed != null && parsed.questions.size >= 5) {
             return parsed
+        }
+        throw IllegalStateException(INTERNET_ERROR_MESSAGE)
+    }
+
+    override suspend fun generateWordBankQuiz(
+        wordsSummary: String,
+        userLevelName: String
+    ): List<QuizQuestion> {
+        val systemPrompt = """
+            You are an expert JLPT ($userLevelName) Vocabulary & Grammar Item Writer.
+            Based on the saved Word Bank vocabulary list provided below, generate exactly 10 multiple-choice questions (MCQ) testing the student on:
+            - Word meanings and translations.
+            - Verb/Adjective conjugations (te-form, past negation, polite form, potential form, adverbial form, etc.).
+            - Grammar usage in context.
+
+            Strict Constraints:
+            1. Generate exactly 10 multiple-choice questions (MCQ).
+            2. Every question must have exactly 4 distinct options with ONLY ONE unambiguously correct answer.
+            3. Provide a concise, step-by-step pedagogical explanation in English for why the correct answer is right and why distractors are wrong.
+            4. Output ONLY raw, valid JSON strictly following the enforced schema template below. Do not include markdown fences (```json) or conversational text.
+
+            Enforced JSON Output Template:
+            {
+              "questions": [
+                {
+                  "question_number": <integer 1 to 10>,
+                  "question_type": "MULTIPLE_CHOICE",
+                  "skill_tag": "VOCABULARY_GRAMMAR",
+                  "question_instruction": "<English instruction>",
+                  "question_stem": "<Japanese vocabulary/grammar question prompt>",
+                  "options": [
+                    "<option A>",
+                    "<option B>",
+                    "<option C>",
+                    "<option D>"
+                  ],
+                  "correct_option_index": <integer 0 to 3>,
+                  "explanation": "<step-by-step explanation in English>"
+                }
+              ]
+            }
+        """.trimIndent()
+
+        val userPrompt = """
+            Student Level: $userLevelName
+            Word Bank Vocabulary List:
+            $wordsSummary
+        """.trimIndent()
+
+        val result = apiService.generateStructuredJson(
+            systemPrompt = systemPrompt,
+            userPrompt = userPrompt,
+            schema = apiService.quizSchema
+        )
+
+        val parsed = result.getOrNull()?.let { JSONSchemaValidator.validateAndParseQuiz(it) }
+        if (parsed != null && parsed.isNotEmpty()) {
+            return parsed.take(10).mapIndexed { idx, q -> q.copy(id = idx + 1) }
         }
         throw IllegalStateException(INTERNET_ERROR_MESSAGE)
     }

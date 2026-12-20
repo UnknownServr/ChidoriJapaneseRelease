@@ -206,14 +206,13 @@ class LearningRepository(
 
         val scorePercent = ((correct.toDouble() / questions.size.toDouble()) * 100.0).roundToInt()
         val diagnosis = aiRepository.diagnosePlacementWeakness(scorePercent, wrongTags, wrongDetails)
-        val assignedLevelId = diagnosis.recommendedLevelId.coerceIn(1, 3)
 
         db.userDao().updateUser(
             user.copy(
                 placementQuizScore = scorePercent,
                 previousMastery = scorePercent.toDouble(),
                 lastAssessedAt = now,
-                levId = assignedLevelId
+                levId = 1
             )
         )
 
@@ -229,24 +228,6 @@ class LearningRepository(
                 attemptedAt = now
             )
         )
-
-        // Unlock assigned JLPT level (and preceding levels if placed in N4 or N3)
-        val progresses = db.progressDao().getProgressForUser(user.userId)
-        progresses.forEach { p ->
-            val unlocked = p.levId <= assignedLevelId
-            val pct = if (p.levId < assignedLevelId) 100.0 else p.progressPercentage
-            db.progressDao().updateProgress(p.copy(isUnlocked = unlocked, progressPercentage = pct))
-        }
-
-        val allTopics = db.topicDao().getAllTopics()
-        val updatedTopics = allTopics.map { topic ->
-            when {
-                topic.levId < assignedLevelId -> topic.copy(isUnlocked = true, isCompleted = true)
-                topic.levId == assignedLevelId && topic.orderIndex == 1 -> topic.copy(isUnlocked = true)
-                else -> topic
-            }
-        }
-        db.topicDao().updateTopics(updatedTopics)
 
         // Persist initial weaknesses identified from Placement Quiz
         val allTags = db.weaknessTagDao().getAllTags().associateBy { it.tagName }
@@ -275,7 +256,7 @@ class LearningRepository(
             mode = QuizMode.PLACEMENT,
             topicId = null,
             topicTitle = "Placement Diagnostic",
-            levId = assignedLevelId,
+            levId = 1,
             scorePercent = scorePercent,
             correctCount = correct,
             totalCount = questions.size,
@@ -373,6 +354,39 @@ class LearningRepository(
             )
         )
         return fallbacks.random()
+    }
+
+    suspend fun generateWordBankQuiz(): List<QuizQuestion> {
+        val user = db.userDao().getUser()
+        val levels = db.levelDao().getAllLevels().associateBy { it.levId }
+        val levelName = levels[user?.levId ?: 1]?.levName ?: "JLPT N5"
+        val words = db.wordBankDao().getAllWords()
+        val wordsSummary = if (words.isNotEmpty()) {
+            words.joinToString("\n") { "- ${it.dictionaryForm} (${it.romanized}): ${it.translation} [POS: ${it.partOfSpeech}, Te: ${it.teForm}, PastNeg: ${it.negationPt}]" }
+        } else {
+            "- 食べる (taberu): to eat [Verb, Te: 食べて, PastNeg: 食べなかった]\n- 飲む (nomu): to drink [Verb, Te: 飲んで, PastNeg: 飲まなかった]"
+        }
+
+        return try {
+            aiRepository.generateWordBankQuiz(wordsSummary, levelName)
+        } catch (_: Exception) {
+            getFallbackWordBankQuiz()
+        }
+    }
+
+    private fun getFallbackWordBankQuiz(): List<QuizQuestion> {
+        return listOf(
+            QuizQuestion(1, "Multiple Choices", "What is the correct te-form of 食べる (taberu)?", null, listOf("食べなくて", "食べて", "食べた", "食べられる"), 1, "The te-form of Ichidan verb 食べる is 食べて (tabete).", "N5_VERB_TE_FORM"),
+            QuizQuestion(2, "Multiple Choices", "What is the past negation (past negative) form of 飲む (nomu)?", null, listOf("飲まない", "飲まなかった", "飲んで", "飲める"), 1, "The past negative form of 飲む is 飲まなかった (nomanakatta).", "N5_VERB_CONJUGATION"),
+            QuizQuestion(3, "Multiple Choices", "What does 友達 (tomodachi) mean?", null, listOf("Family", "Teacher", "Friend", "Student"), 2, "友達 (tomodachi) means friend.", "VOCABULARY"),
+            QuizQuestion(4, "Multiple Choices", "What is the polite form (masu-form) of 行く (iku)?", null, listOf("行きます", "行かない", "行った", "行って"), 0, "The polite form of 行く is 行きます (ikimasu).", "N5_VERB_CONJUGATION"),
+            QuizQuestion(5, "Multiple Choices", "What does 読む (yomu) mean?", null, listOf("To write", "To read", "To listen", "To speak"), 1, "読む (yomu) means to read.", "VOCABULARY"),
+            QuizQuestion(6, "Multiple Choices", "What is the potential form of 話す (hanasu)?", null, listOf("話せる", "話せない", "話して", "話された"), 0, "The potential form of Godan verb 話す is 話せる (hanaseru - can speak).", "N4_POTENTIAL_FORM"),
+            QuizQuestion(7, "Multiple Choices", "What is the polite negative form of 買う (kau)?", null, listOf("買います", "買いません", "買った", "買わない"), 1, "The polite negative form of 買う is 買いません (kaimasen).", "N5_VERB_CONJUGATION"),
+            QuizQuestion(8, "Multiple Choices", "What does 勉強 (benkyou) mean?", null, listOf("Rest", "Study", "Exercise", "Work"), 1, "勉強 (benkyou) means study.", "VOCABULARY"),
+            QuizQuestion(9, "Multiple Choices", "What is the te-form of する (suru)?", null, listOf("して", "しない", "した", "できる"), 0, "する is an irregular verb whose te-form is して (shite).", "N5_VERB_TE_FORM"),
+            QuizQuestion(10, "Multiple Choices", "What is the past tense of あつい (atsui - hot)?", null, listOf("あついくない", "あつかった", "あつくて", "あつくない"), 1, "The past tense of い-adjective あつい is あつかった (atsukatta).", "N5_ADJECTIVES")
+        )
     }
 
     suspend fun submitQuizAttempt(

@@ -55,6 +55,7 @@ import androidx.compose.ui.unit.sp
 import com.example.data.local.ProgressEntity
 import com.example.data.local.WordBankEntity
 import com.example.ui.components.ChidoriBackButton
+import com.example.ui.components.ChidoriPrimaryButton
 import com.example.ui.components.ChidoriTopAppBar
 import com.example.ui.theme.ChidoriCrimson
 import com.example.ui.theme.ChidoriHandFont
@@ -68,7 +69,8 @@ fun WordBankScreen(
     words: List<WordBankEntity>,
     progressList: List<ProgressEntity>,
     onMenuClick: () -> Unit,
-    onSelectWord: (Int) -> Unit
+    onSelectWord: (Int) -> Unit,
+    onTestMe: () -> Unit
 ) {
     val colors = LocalChidoriColors.current
     var query by remember { mutableStateOf("") }
@@ -236,6 +238,14 @@ fun WordBankScreen(
                 }
                 Spacer(modifier = Modifier.height(14.dp))
             }
+
+            Spacer(modifier = Modifier.height(16.dp))
+
+            ChidoriPrimaryButton(
+                text = "Test Me",
+                onClick = onTestMe,
+                modifier = Modifier.fillMaxWidth()
+            )
 
             Spacer(modifier = Modifier.height(24.dp))
         }

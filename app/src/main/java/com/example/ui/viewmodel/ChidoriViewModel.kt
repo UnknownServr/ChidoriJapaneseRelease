@@ -97,6 +97,25 @@ data class ReadingState(
     val error: String? = null
 )
 
+enum class WordBankQuizStage {
+    INTRO,
+    QUIZ,
+    RESULT
+}
+
+data class WordBankQuizState(
+    val stage: WordBankQuizStage = WordBankQuizStage.INTRO,
+    val isLoading: Boolean = false,
+    val questions: List<QuizQuestion> = emptyList(),
+    val currentIndex: Int = 0,
+    val selectedAnswers: Map<Int, Int> = emptyMap(),
+    val resultScorePercent: Int = 0,
+    val resultCorrectCount: Int = 0,
+    val resultTotalCount: Int = 10,
+    val resultProblems: List<String> = emptyList(),
+    val error: String? = null
+)
+
 class ChidoriViewModel(application: Application) : AndroidViewModel(application) {
 
     private val db = AppDatabase.getInstance(application)
@@ -152,11 +171,14 @@ class ChidoriViewModel(application: Application) : AndroidViewModel(application)
     private val _readingState = MutableStateFlow(ReadingState())
     val readingState: StateFlow<ReadingState> = _readingState.asStateFlow()
 
+    private val _wordBankQuizState = MutableStateFlow(WordBankQuizState())
+    val wordBankQuizState: StateFlow<WordBankQuizState> = _wordBankQuizState.asStateFlow()
+
     private val n5Topics = listOf(
-        "Introduce yourself...",
-        "Describe your family...",
+        "Introduce yourself",
+        "Describe your family",
         "What is in your room?",
-        "Describe your favorite food...",
+        "Describe your favorite food",
         "What do you do every day?"
     )
     private val n4Topics = listOf(
@@ -327,6 +349,89 @@ class ChidoriViewModel(application: Application) : AndroidViewModel(application)
     fun resetReadingQuiz() {
         _readingState.update {
             ReadingState(stage = ReadingStage.INTRO)
+        }
+    }
+
+    fun startWordBankQuiz() {
+        if (_wordBankQuizState.value.isLoading) return
+        _wordBankQuizState.update { it.copy(isLoading = true, error = null) }
+        viewModelScope.launch {
+            try {
+                val questions = repository.generateWordBankQuiz()
+                _wordBankQuizState.update {
+                    it.copy(
+                        isLoading = false,
+                        questions = questions,
+                        currentIndex = 0,
+                        selectedAnswers = emptyMap(),
+                        stage = WordBankQuizStage.QUIZ
+                    )
+                }
+            } catch (e: Exception) {
+                _wordBankQuizState.update {
+                    it.copy(isLoading = false, error = e.localizedMessage ?: "Failed to generate word bank quiz")
+                }
+            }
+        }
+    }
+
+    fun selectWordBankOption(questionIndex: Int, optionIndex: Int) {
+        _wordBankQuizState.update {
+            it.copy(selectedAnswers = it.selectedAnswers + (questionIndex to optionIndex))
+        }
+    }
+
+    fun nextWordBankQuestion() {
+        val total = _wordBankQuizState.value.questions.size
+        _wordBankQuizState.update {
+            if (it.currentIndex < total - 1) {
+                it.copy(currentIndex = it.currentIndex + 1)
+            } else {
+                it
+            }
+        }
+    }
+
+    fun previousWordBankQuestion() {
+        _wordBankQuizState.update {
+            if (it.currentIndex > 0) {
+                it.copy(currentIndex = it.currentIndex - 1)
+            } else {
+                it
+            }
+        }
+    }
+
+    fun submitWordBankQuiz() {
+        val questions = _wordBankQuizState.value.questions
+        val selected = _wordBankQuizState.value.selectedAnswers
+
+        val correctCount = questions.indices.count { idx ->
+            selected[idx] == questions[idx].correctIndex
+        }
+        val total = questions.size
+        val scorePercent = if (total > 0) ((correctCount.toDouble() / total) * 100).toInt() else 0
+
+        val problems = mutableListOf<String>()
+        if (scorePercent < 100) {
+            problems.add("Need practice with verb/adjective forms (te-form, past negation)")
+            problems.add("Vocabulary meaning and grammar recall")
+        }
+
+        _wordBankQuizState.update {
+            it.copy(
+                stage = WordBankQuizStage.RESULT,
+                resultScorePercent = scorePercent,
+                resultCorrectCount = correctCount,
+                resultTotalCount = total,
+                resultProblems = problems
+            )
+        }
+    }
+
+    fun resetWordBankQuiz() {
+        _wordBankQuizState.update {
+            WordBankQuizState(stage = WordBankQuizStage.INTRO)
         }
     }
 
